@@ -80,10 +80,13 @@ export function home({ site, projects, categories }) {
 
 <section class="section book-feature" aria-labelledby="book-feature-title">
   <div class="container">
-    <p class="eyebrow">Jomovate Learning · New book</p>
-    <h2 id="book-feature-title">Build your Power BI skills with practical projects.</h2>
-    <p class="section-intro"><strong>Power BI for Business Intelligence and Data Analytics</strong> by Daramola Joseph Omoyele. Work through data preparation, modelling, DAX, survey analysis and performance reporting, with free companion exercise files.</p>
-    <div class="actions"><a class="btn btn-primary" href="/books/">Explore the book</a><a class="btn btn-secondary" href="https://learn.jomovate.com/power-bi-book/">Open the Learning Hub</a></div>
+    <div class="book-highlight">
+      <img class="book-cover" src="/img/business-intelligence-cover.jpg" width="703" height="1000" alt="Cover of Business Intelligence: From Trusted Data to Strategic Decisions" loading="lazy">
+      <div><p class="eyebrow">Jomovate Learning · Latest publication</p>
+      <h2 id="book-feature-title">Business Intelligence: From Trusted Data to Strategic Decisions</h2>
+      <p class="section-intro">A Professional Guide to Performance Analytics, Reporting, Governance and Decision-Making. Connect reliable data, performance analytics and governance with real decisions. Published 21 December 2026 · 556 pages.</p>
+      <div class="actions"><a class="btn btn-primary" href="/books/#business-intelligence">Explore the book</a><a class="btn btn-secondary" href="https://www.amazon.co.uk/dp/B0HX4MSWHD" target="_blank" rel="noopener">Buy on Amazon UK</a></div></div>
+    </div>
   </div>
 </section>
 
@@ -879,13 +882,27 @@ export function books({ site }) {
   const hub = 'https://learn.jomovate.com/power-bi-book/';
   return {
     path: '/books/', active: 'books',
-    title: 'Power BI for Business Intelligence and Data Analytics',
-    description: 'A practical Power BI book by Daramola Joseph Omoyele, with nine chapters, original synthetic datasets and free companion learning resources.',
-    jsonLd: [{ '@context': 'https://schema.org', '@type': 'Book', name: 'Power BI for Business Intelligence and Data Analytics', author: { '@type': 'Person', name: site.founder.name }, inLanguage: 'en', url: site.url + '/books/' }],
+    title: 'Books and learning resources',
+    description: 'Explore the business intelligence and Power BI books by Daramola Joseph Omoyele, including a 556-page professional guide and free Power BI companion resources.',
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'Book', name: 'Business Intelligence: From Trusted Data to Strategic Decisions', alternativeHeadline: 'A Professional Guide to Performance Analytics, Reporting, Governance and Decision-Making', author: { '@type': 'Person', name: site.founder.name }, inLanguage: 'en', datePublished: '2026-12-21', isbn: '979-8155225959', numberOfPages: 556, bookFormat: 'https://schema.org/Paperback', image: site.url + '/img/business-intelligence-cover.jpg', url: site.url + '/books/#business-intelligence', sameAs: 'https://omoyelejd.co.uk/business-intelligence-trusted-data-strategic-decisions' },
+      { '@context': 'https://schema.org', '@type': 'Book', name: 'Power BI for Business Intelligence and Data Analytics', author: { '@type': 'Person', name: site.founder.name }, inLanguage: 'en', url: site.url + '/books/#power-bi' }
+    ],
     body: html`
-<section class="hero book-hero"><div class="container narrow">
+<section class="hero book-hero" id="business-intelligence"><div class="container book-highlight">
+  <img class="book-cover" src="/img/business-intelligence-cover.jpg" width="703" height="1000" alt="Cover of Business Intelligence: From Trusted Data to Strategic Decisions">
+  <div>
+    <p class="eyebrow">Latest publication · Jomovate Learning</p>
+    <h1>Business Intelligence: From Trusted Data to Strategic Decisions</h1>
+    <p class="lead">A Professional Guide to Performance Analytics, Reporting, Governance and Decision-Making</p>
+    <p>By <strong>${esc(site.founder.name)}</strong> · 21 December 2026 · 556 pages · ISBN 979-8155225959</p>
+    <p>A 556-page professional guide that connects analytical tools with organisational decisions. Across 39 chapters, worked examples, original diagrams and realistic case studies cover reliable data models, data quality, dashboards, KPIs, reporting, governance, forecasting, resource management and performance evaluation. The guide applies Power BI, SQL, Excel, DAX and Power Query and shows how to communicate insights to operational and strategic audiences.</p>
+    <div class="actions"><a class="btn btn-primary" href="https://www.amazon.co.uk/dp/B0HX4MSWHD" target="_blank" rel="noopener">Buy on Amazon UK</a><a class="btn btn-secondary" href="https://omoyelejd.co.uk/business-intelligence-trusted-data-strategic-decisions">Publication details and citation</a></div>
+  </div>
+</div></section>
+<section class="section section-tint" id="power-bi"><div class="container narrow">
   <p class="eyebrow">Jomovate Learning Edition</p>
-  <h1>Power BI for Business Intelligence and Data Analytics</h1>
+  <h2>Power BI for Business Intelligence and Data Analytics</h2>
   <p class="lead">From raw data to professional dashboards. Learn the analytical workflow through practical exercises, clear business questions and projects you can explain.</p>
   <p>By <strong>${esc(site.founder.name)}</strong></p>
   <div class="actions"><a class="btn btn-primary" href="#publication">See Amazon UK editions</a><a class="btn btn-secondary" href="${hub}">Free companion resources</a></div>

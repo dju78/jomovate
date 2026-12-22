@@ -334,3 +334,17 @@ test('visible body text and form messages contain no em dashes', () => {
   const js = readFileSync(join(root, 'src/js/contact.js'), 'utf8').split('\n').filter((l) => !l.trim().startsWith('//') && !l.trim().startsWith('*'));
   assert.ok(!js.some((l) => /['"`][^'"`]*—/.test(l)), 'em dash in a contact form message');
 });
+
+test('latest book is promoted and prior Power BI editions remain available', () => {
+  for (const route of ['index.html', 'books/index.html']) {
+    const source = read(route);
+    assert.ok(source.includes('B0HX4MSWHD'), route);
+    assert.ok(source.includes('/img/business-intelligence-cover.jpg'), route);
+    assert.ok(source.includes('556 pages'), route);
+  }
+  const books = read('books/index.html');
+  assert.ok(books.includes('979-8155225959'));
+  assert.ok(books.includes('B0HRCGMWMF'));
+  assert.ok(books.includes('B0HRCSL4DX'));
+  assert.ok(books.includes('https://omoyelejd.co.uk/business-intelligence-trusted-data-strategic-decisions'));
+});
