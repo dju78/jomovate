@@ -85,7 +85,7 @@ export function home({ site, projects, categories }) {
       <div><p class="eyebrow">Jomovate Learning · Latest publication</p>
       <h2 id="book-feature-title">Business Intelligence: From Trusted Data to Strategic Decisions</h2>
       <p class="section-intro">A Professional Guide to Performance Analytics, Reporting, Governance and Decision-Making. Connect reliable data, performance analytics and governance with real decisions. Published 21 December 2026 · 556 pages.</p>
-      <div class="actions"><a class="btn btn-primary" href="/books/#business-intelligence">Explore the book</a><a class="btn btn-secondary" href="https://www.amazon.co.uk/dp/B0HX4MSWHD" target="_blank" rel="noopener">Buy on Amazon UK</a></div></div>
+      <div class="actions"><a class="btn btn-primary" href="/books/#business-intelligence">Explore the book</a><a class="btn btn-secondary" href="https://www.amazon.co.uk/dp/B0HX4MSWHD" target="_blank" rel="noopener">Buy on Amazon UK</a><a class="btn btn-secondary" href="https://www.amazon.com/author/daramola_omoyele" target="_blank" rel="noopener noreferrer">View all books on Amazon</a></div></div>
     </div>
   </div>
 </section>
@@ -897,7 +897,7 @@ export function books({ site }) {
     <p class="lead">A Professional Guide to Performance Analytics, Reporting, Governance and Decision-Making</p>
     <p>By <strong>${esc(site.founder.name)}</strong> · 21 December 2026 · 556 pages · ISBN 979-8155225959</p>
     <p>A 556-page professional guide that connects analytical tools with organisational decisions. Across 39 chapters, worked examples, original diagrams and realistic case studies cover reliable data models, data quality, dashboards, KPIs, reporting, governance, forecasting, resource management and performance evaluation. The guide applies Power BI, SQL, Excel, DAX and Power Query and shows how to communicate insights to operational and strategic audiences.</p>
-    <div class="actions"><a class="btn btn-primary" href="https://www.amazon.co.uk/dp/B0HX4MSWHD" target="_blank" rel="noopener">Buy on Amazon UK</a><a class="btn btn-secondary" href="https://omoyelejd.co.uk/business-intelligence-trusted-data-strategic-decisions">Publication details and citation</a></div>
+    <div class="actions"><a class="btn btn-primary" href="https://www.amazon.co.uk/dp/B0HX4MSWHD" target="_blank" rel="noopener">Buy on Amazon UK</a><a class="btn btn-secondary" href="https://omoyelejd.co.uk/business-intelligence-trusted-data-strategic-decisions">Publication details and citation</a><a class="btn btn-secondary" href="https://www.amazon.com/author/daramola_omoyele" target="_blank" rel="noopener noreferrer">View all books on Amazon</a></div>
   </div>
 </div></section>
 <section class="section section-tint" id="power-bi"><div class="container narrow">
