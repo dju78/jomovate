@@ -1,6 +1,12 @@
 # Measurement and advertising integration
 
-**Current state: no analytics, advertising pixel or tag manager is installed.** The site sets no cookies and loads no third-party scripts. Nothing below is active until you add a tag manager with real account identifiers and appropriate consent.
+**Current state:** Cloudflare Web Analytics is enabled. Whop page measurement is available only after advertising opt-in on the home, work directory, services, data dashboards service and Brightway sales dashboard pages. No Whop script runs on contact, privacy or other pages. No other ad tag manager is installed.
+
+## Whop advertising
+
+The account scope is `biz_trLnO9GN6EVQhw`. `src/js/advertising-consent.js` queues the documented Whop `page` event and loads `https://t.whop.tw/s.js` only after a saved, affirmative choice. A preference expires after 180 days; rejection is equally prominent and the footer allows changes. Withdrawal reloads an active page. The content security policy permits the specific Whop host, not arbitrary advertising scripts.
+
+Recommended destination for the existing Brightway example: https://jomovate.com/work/brightway-sales-dashboard/. The current integration does not record purchases or lead conversions, and does not send contact form data. Before launching, check the network and browser storage on the deployed landing page before consent, after reject, after accept and after withdrawal. Check Whop's own dashboard verification and live events; its automatic checker may not grant consent, so report this to Whop support if necessary. Do not remove the consent gate to pass review. Confirm actual tracking domains, storage/cookie names, retention and provider disclosures before approving deployment.
 
 ## What the site already records
 
@@ -38,7 +44,7 @@ https://jomovate.com/services/data-analysis/?utm_source=google&utm_medium=cpc&ut
 2. Create the accounts and get the real identifiers (GTM container `GTM-…`, Ads conversion ID/label). Do not use placeholders.
 3. Add the tag-manager snippet to `<head>` in `src/layout.mjs`. Because the CSP blocks inline scripts, either load it as a file from `/js/` or add a CSP hash or nonce, and allow the tag domains in `netlify.toml` (`script-src`, `img-src`, `connect-src`).
 4. In the tag manager, trigger the Ads conversion and GA4 `generate_lead` on the **`enquiry_submitted`** event only.
-5. Update the privacy notice (`privacy()` in `src/pages.mjs`): it currently states that no cookies, analytics or pixels are used.
-6. Re-run `npm test`. The test "no third-party scripts, pixels or font requests" will fail by design and must be updated deliberately with the approved domains.
+5. Update the privacy notice (`privacy()` in `src/pages.mjs`): keep the descriptions of current analytics, consent and third-party services accurate.
+6. Re-run `npm test`. Update the tests deliberately if adding an approved integration; keep third-party tags off until the relevant consent.
 
 Offline alternative without any tags: export enquiries from Netlify Forms, and upload those with a `gclid` to Google Ads as offline conversions.
