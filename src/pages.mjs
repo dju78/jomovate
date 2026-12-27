@@ -829,11 +829,11 @@ export function privacy({ site }) {
   return {
     path: '/privacy/',
     title: 'Privacy notice',
-    description: 'How Jomovate Digital Labs handles information you send through this website.',
+    description: 'How Jomovate Digital Labs handles enquiries, website analytics and optional advertising measurement.',
     body: html`<section class="page-hero"><div class="container narrow">
       ${breadcrumbs([{ label: 'Home', href: '/' }, { label: 'Privacy' }])}
       <h1>Privacy notice</h1>
-      <p class="lead">This notice explains what happens to information you send through jomovate.com.</p>
+      <p class="lead">This notice explains how jomovate.com handles your information, including enquiries and optional advertising measurement.</p>
     </div></section>
     <section class="section section-tight"><div class="container narrow prose">
       <h2>Who is responsible</h2>
@@ -843,9 +843,11 @@ export function privacy({ site }) {
       <p><strong>Email:</strong> messages you send to ${site.email}, which is hosted by Google Workspace.</p>
       ${site.whatsapp?.chat || site.whatsapp?.channel ? html`<p><strong>WhatsApp:</strong> if you choose to message Jomovate on WhatsApp, your number and messages are handled by WhatsApp (Meta) under its own terms and privacy policy, and I see your number and what you send. The "Chat on WhatsApp" link opens WhatsApp with a short draft message; nothing is sent until you press send. Following the Jomovate WhatsApp channel does not share your phone number with Jomovate.</p>` : ''}
       <p><strong>Website analytics:</strong> we use Cloudflare Web Analytics to understand website visits, page views and performance. This privacy-focused analytics service does not use analytics cookies or browser local storage to track individual visitors. We use the resulting statistics to monitor and improve our website. For more details on data handling, see <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare's privacy policy</a>.</p>
-      <p><strong>Cookies and third-party services:</strong> the site does not use cookies, advertising pixels or third-party fonts. The website host, Netlify, processes technical data such as IP addresses to deliver and secure the site, and records the IP address, browser details and referring page with each form submission to help filter spam.</p>
+      <p><strong>Cookies and third-party services:</strong> the site serves its fonts locally. We save your advertising preference in your browser's local storage for up to 180 days so we can remember your choice. The website host, Netlify, processes technical data such as IP addresses to deliver and secure the site, and records the IP address, browser details and referring page with each form submission to help filter spam.</p>
+      <p><strong>Optional advertising measurement (Whop):</strong> only after you accept advertising, selected dashboard marketing pages load the Whop Pixel to measure visits and the effectiveness of our adverts. Whop may receive page and referral information, device and browser information, IP addresses and advertising identifiers, and may use cookies or similar technologies. We do not send enquiry-form fields or payment information through this integration. The pixel is not loaded on our contact form or privacy page. See <a href="https://whop.com/privacy/" rel="noopener">Whop's privacy policy</a> for information about its processing, retention, disclosures and international transfers.</p>
+      <p>You can accept or reject advertising without losing access to the website. Use the Advertising preferences button in the footer to change your choice at any time. Rejecting after previously accepting stops further loading of the pixel and reloads a page where it was active. Withdrawal does not undo previous processing. Your browser settings can also remove existing cookies and site data.</p>
       <h2>Why and on what basis</h2>
-      <p>Your details are used only to reply to your enquiry and, if you go ahead, to prepare a quote. Campaign information is used only to understand which advertising and referral routes produce enquiries. The lawful basis is legitimate interests in responding to a request you made, or steps taken at your request before entering into a contract.</p>
+      <p>Your details are used only to reply to your enquiry and, if you go ahead, to prepare a quote. Campaign information is used only to understand which advertising and referral routes produce enquiries. The lawful basis is legitimate interests in responding to a request you made, or steps taken at your request before entering into a contract. Optional Whop advertising measurement uses your consent, which you may withdraw at any time.</p>
       <h2>Where it is stored</h2>
       <p>Form submissions are processed and stored by Netlify and forwarded by email to ${site.email} (Google Workspace). Netlify and Google may process data outside the UK under their own safeguards.</p>
       <h2>How long it is kept</h2>

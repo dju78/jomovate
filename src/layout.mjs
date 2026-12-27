@@ -161,6 +161,8 @@ export function page({ site, assets, path, title, description, body, active = ''
   const url = site.url + path;
   const fullTitle = path === '/' ? title : `${title} | ${site.shortName}`;
   const ld = jsonLd.filter(Boolean);
+  // Only the dashboard marketing funnel uses optional Whop advertising measurement.
+  const whopPage = ['/', '/services/', '/services/data-analysis/', '/work/', '/work/brightway-sales-dashboard/'].includes(path);
   return html`<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -191,6 +193,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="stylesheet" href="${assets.css}">
 ${ld.map((obj) => html`<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>\n`)}
 <script type="module" src="${assets.js}"></script>
+<script type="module" src="/js/advertising-consent.js"></script>
 ${scripts.map((s) => html`<script type="module" src="${s}"></script>`)}
 </head>
 <body>
@@ -211,6 +214,19 @@ ${scripts.map((s) => html`<script type="module" src="${s}"></script>`)}
     </nav>
   </div>
 </header>
+<section id="advertising-consent" class="advertising-consent" aria-labelledby="advertising-consent-title" data-whop-page="${whopPage ? 'yes' : 'no'}" hidden>
+  <div class="container advertising-consent-inner">
+    <div>
+      <h2 id="advertising-consent-title" tabindex="-1">Advertising preferences</h2>
+      <p>With your permission, Whop measures visits to our dashboard marketing pages and may use cookies or similar technologies. You can use the site without accepting. <a href="/privacy/">Read our privacy notice</a>.</p>
+      <p data-advertising-status role="status" hidden></p>
+    </div>
+    <div class="advertising-consent-actions">
+      <button class="btn btn-secondary" type="button" data-advertising-choice="reject">Reject advertising</button>
+      <button class="btn btn-secondary" type="button" data-advertising-choice="accept">Accept advertising</button>
+    </div>
+  </div>
+</section>
 <main id="main">
 ${body}
 </main>
@@ -252,6 +268,7 @@ ${body}
         <li><a href="${site.founder.research}" rel="me">Research &amp; publications</a></li>
         <li><a href="${site.founder.github}" rel="me">GitHub</a></li>
         <li><a href="/privacy/">Privacy</a></li>
+        <li><button type="button" class="advertising-preferences" data-advertising-preferences aria-controls="advertising-consent" hidden>Advertising preferences</button></li>
       </ul>
     </div>
   </div>

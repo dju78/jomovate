@@ -270,7 +270,7 @@ test('enquiry form carries optional source and campaign fields in its static mar
   }
 });
 
-test('fonts are self-hosted and no third-party scripts, pixels or font requests are loaded', () => {
+test('fonts are self-hosted and advertising pixel is never loaded by the HTML itself', () => {
   for (const f of ['fonts/caprasimo-latin.woff2', 'fonts/figtree-latin-var.woff2']) assert.ok(existsSync(join(out, f)), f);
   for (const f of htmlFiles) {
     const html = readFileSync(f, 'utf8');
@@ -279,6 +279,24 @@ test('fonts are self-hosted and no third-party scripts, pixels or font requests 
   }
   const toml = readFileSync(join(root, 'netlify.toml'), 'utf8');
   assert.match(toml, /font-src 'self'/);
+});
+
+test('dashboard funnel opts in to Whop, and all pages offer reversible preferences', () => {
+  const marketing = ['index.html', 'services/index.html', 'services/data-analysis/index.html', 'work/index.html', 'work/brightway-sales-dashboard/index.html'];
+  for (const f of htmlFiles) {
+    const html = readFileSync(f, 'utf8');
+    const rel = f.slice(out.length + 1);
+    assert.match(html, /src="\/js\/advertising-consent\.js"/);
+    assert.match(html, /data-advertising-preferences/);
+    assert.match(html, /data-advertising-choice="reject"/);
+    assert.match(html, /data-advertising-choice="accept"/);
+    assert.ok(html.includes('data-whop-page="' + (marketing.includes(rel) ? 'yes' : 'no') + '"'), rel);
+    assert.doesNotMatch(html, /https:\/\/t\.whop\.tw/);
+  }
+  const toml = readFileSync(join(root, 'netlify.toml'), 'utf8');
+  assert.match(toml, /script-src 'self' https:\/\/static\.cloudflareinsights\.com https:\/\/t\.whop\.tw;/);
+  assert.match(toml, /connect-src 'self' https:\/\/cloudflareinsights\.com https:\/\/t\.whop\.tw;/);
+  assert.match(read('privacy/index.html'), /Optional advertising measurement \(Whop\)/);
 });
 
 test('portfolio lists data and research first, then applications, then websites', () => {
