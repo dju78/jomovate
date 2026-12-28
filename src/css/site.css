@@ -336,18 +336,32 @@ form[aria-busy="true"] [data-submit] { cursor: progress; opacity: .85; }
   .book-cover { max-width: 180px; }
 }
 
-/* Advertising consent: both choices have equal prominence, with no overlay. */
-.advertising-consent { background: var(--card); border-block: 1px solid var(--line); scroll-margin-top: 100px; }
-.advertising-consent[hidden], .advertising-preferences[hidden], [data-advertising-status][hidden] { display: none; }
-.advertising-consent-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 20px; }
-.advertising-consent h2 { font-size: 20px; margin: 0 0 6px; }
-.advertising-consent p { font-size: 15px; margin: 0; max-width: 72ch; }
-.advertising-consent p + p { margin-top: 8px; }
-.advertising-consent-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
-.advertising-consent-actions .btn { flex: 1; white-space: nowrap; justify-content: center; }
-.advertising-preferences { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; padding: 0; text-align: left; cursor: pointer; }
-@media (max-width: 900px) {
-  .advertising-consent-inner { align-items: stretch; flex-direction: column; }
-  .advertising-consent-actions .btn { white-space: normal; min-width: 130px; }
+/* Compact, non-modal advertising consent. Both choices have equal prominence. */
+.advertising-consent {
+  position: fixed; z-index: 60; inset-inline: 0;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: calc(100% - 24px); max-width: 840px; margin-inline: auto;
+  max-height: 50vh; max-height: 50dvh; overflow: auto;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
 }
-@media print { .advertising-consent { display: none; } }
+.advertising-consent[hidden], .advertising-preferences[hidden], [data-advertising-status][hidden] { display: none; }
+body:has(.advertising-consent:not([hidden])) { padding-bottom: min(50vh, 220px); }
+html:has(.advertising-consent:not([hidden])) { scroll-padding-bottom: min(50vh, 220px); }
+.advertising-consent-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; }
+.advertising-consent-copy { min-width: 0; flex: 1; }
+.advertising-consent h2 { font: 700 17px/1.25 var(--font-body); margin: 0 0 4px; }
+.advertising-consent p { font-size: 14px; line-height: 1.45; margin: 0; max-width: 62ch; }
+.advertising-consent p + p:not([hidden]) { margin-top: 6px; }
+.advertising-consent-actions { display: flex; gap: 8px; flex: none; }
+.advertising-consent-actions .btn { flex: 1 1 0; min-width: 0; padding: 9px 16px; min-height: 44px; font-size: 14px; justify-content: center; }
+.advertising-preferences { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; padding: 0; text-align: left; cursor: pointer; }
+@media (max-width: 600px) {
+  .advertising-consent { width: calc(100% - 16px); bottom: max(8px, env(safe-area-inset-bottom)); }
+  .advertising-consent-inner { align-items: stretch; flex-direction: column; gap: 10px; padding: 12px 14px; }
+  .advertising-consent-actions .btn { padding-inline: 8px; }
+}
+@media print {
+  .advertising-consent { display: none; }
+  body:has(.advertising-consent:not([hidden])) { padding-bottom: 0; }
+}

@@ -8,9 +8,9 @@ function setup({ choice, age = 0, eligible = true, blocked = false } = {}) {
   const el = (dataset = {}) => ({
     hidden: true, dataset, textContent: '', listeners: {},
     addEventListener(name, handler) { this.listeners[name] = handler; },
-    click() { this.listeners.click(); }, focus() {}, scrollIntoView() {},
+    click() { this.listeners.click(); }, focused: false, focus() { this.focused = true; }, scrollIntoView() {},
   });
-  const status = el(), heading = el(), preferences = el();
+  const status = el(), heading = el(), preferences = el(), main = el();
   const accept = el({ advertisingChoice: 'accept' }), reject = el({ advertisingChoice: 'reject' });
   const panel = Object.assign(el({ whopPage: eligible ? 'yes' : 'no' }), {
     querySelector(s) { return s === 'h2' ? heading : status; },
@@ -18,7 +18,7 @@ function setup({ choice, age = 0, eligible = true, blocked = false } = {}) {
   });
   const scripts = [];
   const doc = {
-    getElementById() { return panel; }, querySelector() { return preferences; },
+    getElementById(id) { return id === 'main' ? main : panel; }, querySelector() { return preferences; },
     createElement() { return {}; },
     head: { appendChild(script) { scripts.push(script); } },
   };
@@ -33,7 +33,7 @@ function setup({ choice, age = 0, eligible = true, blocked = false } = {}) {
     location: { reload() { win.reloads++; } },
   };
   initAdvertisingConsent(win, doc);
-  return { values, doc, win, panel, preferences, accept, reject, scripts };
+  return { values, doc, win, panel, preferences, accept, reject, scripts, status, heading, main };
 }
 
 test('new visitor: no Whop script or queued events until affirmative acceptance', () => {
@@ -111,4 +111,18 @@ test('blocked local storage does not activate Whop', () => {
   s.accept.click();
   assert.equal(s.scripts.length, 0);
   assert.equal(s.win.whop, undefined);
+});
+
+test('initial banner is concise; choices and reopened preference focus behave correctly', () => {
+  const s = setup();
+  assert.equal(s.status.hidden, true);
+  s.reject.click();
+  assert.equal(s.main.focused, true);
+  assert.equal(s.preferences.focused, false);
+  s.preferences.click();
+  assert.equal(s.status.hidden, false);
+  assert.equal(s.status.textContent, 'Advertising is rejected.');
+  assert.equal(s.heading.focused, true);
+  s.reject.click();
+  assert.equal(s.preferences.focused, true);
 });

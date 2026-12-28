@@ -216,18 +216,18 @@ ${scripts.map((s) => html`<script type="module" src="${s}"></script>`)}
 </header>
 <section id="advertising-consent" class="advertising-consent" aria-labelledby="advertising-consent-title" data-whop-page="${whopPage ? 'yes' : 'no'}" hidden>
   <div class="container advertising-consent-inner">
-    <div>
-      <h2 id="advertising-consent-title" tabindex="-1">Advertising preferences</h2>
-      <p>With your permission, Whop measures visits to our dashboard marketing pages and may use cookies or similar technologies. You can use the site without accepting. <a href="/privacy/">Read our privacy notice</a>.</p>
+    <div class="advertising-consent-copy">
+      <h2 id="advertising-consent-title" tabindex="-1">Advertising cookies</h2>
+      <p>With your permission, Whop uses cookies or similar technologies to measure advertising. <a href="/privacy/">Privacy notice</a>.</p>
       <p data-advertising-status role="status" hidden></p>
     </div>
     <div class="advertising-consent-actions">
-      <button class="btn btn-secondary" type="button" data-advertising-choice="reject">Reject advertising</button>
-      <button class="btn btn-secondary" type="button" data-advertising-choice="accept">Accept advertising</button>
+      <button class="btn btn-secondary" type="button" data-advertising-choice="reject" aria-label="Reject advertising">Reject</button>
+      <button class="btn btn-secondary" type="button" data-advertising-choice="accept" aria-label="Accept advertising">Accept</button>
     </div>
   </div>
 </section>
-<main id="main">
+<main id="main" tabindex="-1">
 ${body}
 </main>
 <footer class="site-footer">

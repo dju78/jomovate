@@ -290,6 +290,9 @@ test('dashboard funnel opts in to Whop, and all pages offer reversible preferenc
     assert.match(html, /data-advertising-preferences/);
     assert.match(html, /data-advertising-choice="reject"/);
     assert.match(html, /data-advertising-choice="accept"/);
+    assert.match(html, /data-advertising-choice="reject" aria-label="Reject advertising">Reject<\/button>/);
+    assert.match(html, /data-advertising-choice="accept" aria-label="Accept advertising">Accept<\/button>/);
+    assert.match(html, /<main id="main" tabindex="-1">/);
     assert.ok(html.includes('data-whop-page="' + (marketing.includes(rel) ? 'yes' : 'no') + '"'), rel);
     assert.doesNotMatch(html, /https:\/\/t\.whop\.tw/);
   }
