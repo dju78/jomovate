@@ -50,15 +50,17 @@ export function initAdvertisingConsent(win, doc) {
   const eligible = panel.dataset.whopPage === 'yes';
   const status = panel.querySelector('[data-advertising-status]');
   let active = false;
+  let openedFromPreferences = false;
   const show = (focus = false) => {
     const current = readConsent(win);
-    status.hidden = false;
-    status.textContent = current === 'accept' ? 'Advertising is accepted. Rejecting it stops future Whop tracking and reloads this page.' :
-      current === 'reject' ? 'Advertising is rejected.' : 'Advertising is off until you accept.';
+    // The initial message already explains that tracking requires consent.
+    status.hidden = current === null;
+    status.textContent = current === 'accept' ? 'Advertising is accepted. Rejecting stops future tracking.' :
+      current === 'reject' ? 'Advertising is rejected.' : '';
     panel.hidden = false;
     if (focus) {
-      panel.querySelector('h2').focus();
-      panel.scrollIntoView({ block: 'start' });
+      openedFromPreferences = true;
+      panel.querySelector('h2').focus({ preventScroll: true });
     }
   };
   const activate = () => {
@@ -89,7 +91,9 @@ export function initAdvertisingConsent(win, doc) {
         return;
       }
       if (choice === 'accept') activate();
-      preferences.focus({ preventScroll: true });
+      if (openedFromPreferences) preferences.focus({ preventScroll: true });
+      else doc.getElementById('main')?.focus({ preventScroll: true });
+      openedFromPreferences = false;
     });
   }
   const refresh = () => {
