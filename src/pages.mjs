@@ -209,7 +209,7 @@ const SERVICES = {
 
 export function servicesIndex({ site, projects, categories }) {
   const webWork = projects.filter((p) => p.service !== 'data' && p.featured).slice(0, 3);
-  const dataWork = projects.filter((p) => p.service !== 'web' && p.categories.includes('analytics')).slice(0, 3);
+  const dataWork = projects.filter((p) => p.service !== 'web' && p.categories.includes('analytics') && p.access !== 'unavailable').slice(0, 3);
   return {
     path: '/services/',
     title: 'Services',
@@ -258,7 +258,12 @@ export function servicesIndex({ site, projects, categories }) {
 
 export function serviceDetail(key, { site, projects, categories }) {
   const s = SERVICES[key];
-  const related = projects.filter((p) => p.service === key || p.service === 'both').slice(0, 6);
+  // Lead with work a visitor can open today; projects with no working demo stay on /work/ only.
+  const ACCESS_ORDER = ['open', 'demo-login', 'invite-only', 'sign-in'];
+  const related = projects
+    .filter((p) => (p.service === key || p.service === 'both') && ACCESS_ORDER.includes(p.access))
+    .sort((a, b) => ACCESS_ORDER.indexOf(a.access) - ACCESS_ORDER.indexOf(b.access) || Number(!!b.featured) - Number(!!a.featured))
+    .slice(0, 6);
   const crumbs = [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: s.title, href: `/services/${s.slug}/` }];
   return {
     path: `/services/${s.slug}/`,
