@@ -1,0 +1,214 @@
+{
+  "_readme": "Service pages for one dashboard tool each. offersNote may contain links. Enquiries from these pages use the data service.",
+  "services": {
+    "powerbi": {
+      "slug": "power-bi-dashboards",
+      "title": "Power BI dashboards",
+      "seoTitle": "Power BI Dashboards for Small Businesses UK",
+      "headline": "Power BI dashboards for small businesses",
+      "description": "Power BI dashboards for UK small businesses and charities: sales, KPIs, delivery and donations reporting. Work directly with one developer. Written quotes.",
+      "intro": "See how your business is doing without waiting for someone to update a spreadsheet. I bring your data together, agree what each figure means, and build a Power BI report that you can filter and explore yourself.",
+      "audience": [
+        "Owners and managers of small businesses who want sales, orders and targets in one place",
+        "Operations teams comparing delivery, workload or service levels across sites or regions",
+        "Charities and community groups that report donations to staff and trustees",
+        "Teams that join several exports by hand before every monthly meeting"
+      ],
+      "offersHeading": "Power BI dashboards I can build",
+      "offers": [
+        [
+          "Sales dashboards",
+          "Revenue, orders and average order value by product, category and date, with rankings that show which items sell most and which bring in the most money."
+        ],
+        [
+          "KPI and executive performance",
+          "A one-page overview of the measures your managers discuss, each compared with a target or an earlier period, with further pages for the detail behind it."
+        ],
+        [
+          "Delivery and operations",
+          "Volumes, on-time rates, late items and cost by area or team. Rates sit beside counts, so a busy area is not mistaken for a poor performer."
+        ],
+        [
+          "Donations reporting",
+          "Monthly income, seasonal peaks and the same month compared across years, laid out so that trustees can follow it without a briefing."
+        ],
+        [
+          "Data preparation and checks",
+          "Records from different sources cleaned and matched before they reach a chart, with checks for duplicates, gaps and entries that do not match."
+        ],
+        [
+          "Recurring reports",
+          "One report that is refreshed with new data each week or month, in place of a new set of slides every time."
+        ]
+      ],
+      "offersNote": "Not sure you need Power BI? If one or two people use the figures and they already work in spreadsheets, an <a href=\"/services/excel-dashboards/\">Excel dashboard</a> may be simpler. My guide to <a href=\"/insights/power-bi-or-excel-dashboard/\">choosing between Power BI and Excel</a> covers the main differences. If you would rather build reports yourself, my <a href=\"/books/power-bi/\">Power BI book</a> comes with free practice datasets.",
+      "deliverables": [
+        "The Power BI report file, which is yours to keep",
+        "A written definition for every measure",
+        "A short data-quality summary",
+        "Notes on refreshing and sharing the report",
+        "A walkthrough session on request"
+      ],
+      "tools": [
+        "Power BI",
+        "SQL",
+        "Excel"
+      ],
+      "need": [
+        "The decisions the dashboard should support",
+        "A sample of your data, or the exports you use now",
+        "How your organisation defines its main figures, such as revenue or on time",
+        "Who will view the report, and whether some people should see only part of it"
+      ],
+      "relatedIntro": "These are portfolio concepts, not client projects. Each page explains the question, the method and the limitations.",
+      "related": [
+        "regional-mail-delivery-dashboard",
+        "pizza-sales-dashboard",
+        "donation-trends-dashboard"
+      ],
+      "process": [
+        [
+          "Agree the questions",
+          "We list the decisions the report needs to support and the figures behind them."
+        ],
+        [
+          "Check the data",
+          "I review a sample, note any problems and confirm what can be reported reliably."
+        ],
+        [
+          "Build and review",
+          "You see a working version early, compare the totals with figures you trust and tell me what to change."
+        ],
+        [
+          "Hand over",
+          "You receive the file and notes. Any ongoing support is agreed separately."
+        ]
+      ],
+      "faq": [
+        [
+          "Can I hire you as a freelancer for a single dashboard?",
+          "Yes. Jomovate is founder-led, so you deal directly with me from the first conversation to handover. One well-defined dashboard is a good size for a first project."
+        ],
+        [
+          "Do I need to pay for Power BI licences?",
+          "That depends mainly on how you want to share the report. Microsoft sets the licence terms and can change them, so we discuss who needs access before I build anything, and you can check the current terms with Microsoft before you commit."
+        ],
+        [
+          "What data can go into the dashboard?",
+          "Spreadsheets (Excel, CSV) and database exports are typical starting points. If your data sits in another system, tell me which one and I will find out what it can export."
+        ],
+        [
+          "Can my team change the dashboard later?",
+          "Yes. You receive the report file and written definitions of the measures, so someone who knows Power BI can edit it. I can also quote for later changes."
+        ],
+        [
+          "How much does a Power BI dashboard cost?",
+          "It depends on the number of data sources, the condition of the data and the number of report pages. You receive a written quote after a short discovery conversation. No fixed prices are published."
+        ]
+      ],
+      "ctaTitle": "Want to see your figures in Power BI?"
+    },
+    "excel": {
+      "slug": "excel-dashboards",
+      "title": "Excel dashboards and reporting",
+      "seoTitle": "Excel Dashboards and Reporting Automation UK",
+      "headline": "Excel dashboards and reporting automation",
+      "description": "Excel dashboards and automated reports for UK small businesses. Replace monthly copy and paste with a sales or KPI workbook your team can update.",
+      "intro": "Keep the tool your team already knows and lose the monthly copying and pasting. I turn scattered workbooks into one Excel file with a clear dashboard at the front, organised data behind it and a simple routine for adding new figures.",
+      "audience": [
+        "Small businesses that already run on spreadsheets and want to keep it that way",
+        "Office and finance staff who rebuild the same report by hand each month",
+        "Shops and online sellers comparing products, stores and sales channels",
+        "Anyone who has inherited a workbook that nobody fully understands"
+      ],
+      "offersHeading": "Excel work I can take on",
+      "offers": [
+        [
+          "Sales dashboards in Excel",
+          "Gross sales, net revenue, returns and discounts on one sheet, with buttons to filter by month, store, channel or category."
+        ],
+        [
+          "Reporting automation",
+          "A repeatable way to add each new monthly file, so the same cleaning steps and calculations are applied every time."
+        ],
+        [
+          "KPI and target trackers",
+          "A compact view of actual figures against target for a team meeting or a board pack, set up to print on a page if you need it."
+        ],
+        [
+          "Workbook tidy-ups",
+          "Broken formulas, inconsistent categories and duplicate rows found and fixed, with a record of every change."
+        ],
+        [
+          "Combining spreadsheets",
+          "Separate files from branches, staff or systems brought into one consistent table that charts and summaries can rely on."
+        ]
+      ],
+      "offersNote": "If many people need the report, or the workbook is becoming slow and hard to share, look at <a href=\"/services/power-bi-dashboards/\">Power BI dashboards</a> instead. My article <a href=\"/insights/power-bi-or-excel-dashboard/\">Power BI or Excel</a> can help you decide.",
+      "deliverables": [
+        "A finished workbook with no locked or hidden workings",
+        "Separate sheets for data, calculations and the dashboard",
+        "Step-by-step instructions for the monthly update",
+        "A list of the corrections made to your data",
+        "A walkthrough session on request"
+      ],
+      "tools": [
+        "Excel",
+        "SQL",
+        "Python (pandas, statsmodels)"
+      ],
+      "need": [
+        "The workbook or report you use now, even if it is untidy",
+        "Two or three months of typical files, with personal details removed",
+        "The version of Excel your team uses",
+        "Which steps take the most time or cause the most mistakes"
+      ],
+      "relatedIntro": "These Excel projects are portfolio concepts, not client work. The Brightway dashboard uses fictional retail data.",
+      "related": [
+        "brightway-sales-dashboard",
+        "business-performance-dashboard"
+      ],
+      "process": [
+        [
+          "Walk through the current report",
+          "You show me how it is put together today and where it goes wrong."
+        ],
+        [
+          "Set the rules",
+          "We agree categories, calculations and what counts as a sale, a return or a discount."
+        ],
+        [
+          "Rebuild and compare",
+          "I build the new workbook and compare its totals with a month you have already reported."
+        ],
+        [
+          "Try it with new data",
+          "You add the next file using the instructions, and I correct anything that is unclear."
+        ]
+      ],
+      "faq": [
+        [
+          "Will the dashboard work in my version of Excel?",
+          "Tell me which version you use before I start. Some features differ between Windows, Mac and the web, so I plan the workbook around what your team has."
+        ],
+        [
+          "Does the workbook need macros?",
+          "Not normally. Filtering, summarising and refreshing data can usually be done with standard Excel features, so staff do not have to deal with macro security warnings."
+        ],
+        [
+          "How will we update it each month?",
+          "You add the new data in an agreed place and refresh the workbook. The exact steps are written down, and we test them together with a real file before I finish."
+        ],
+        [
+          "Can you fix a spreadsheet we already have?",
+          "Often, yes. Send a copy with personal details removed and describe what is going wrong. I will say whether a repair is sensible or a rebuild would be easier to look after."
+        ],
+        [
+          "What does an Excel dashboard cost?",
+          "The quote depends on how many files are involved, how consistent they are and what the dashboard needs to show. It is given in writing before work starts. No fixed prices are published."
+        ]
+      ],
+      "ctaTitle": "Tired of rebuilding the same spreadsheet?"
+    }
+  }
+}

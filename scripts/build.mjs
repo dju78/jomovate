@@ -8,6 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { page, byGroup } from '../src/layout.mjs';
 import * as P from '../src/pages.mjs';
+import * as B from '../src/books.mjs';
 import { whatsappConfig } from '../src/whatsapp.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,6 +36,13 @@ export const REMOVED_PROJECT_REDIRECTS = [
   ['/work/aldanat-match-predictor/', '/work/'], ['/work/aldanat-match-predictor', '/work/'],
 ];
 
+// Addresses people commonly type or expect → the real pages.
+export const COMMON_REDIRECTS = [
+  ['/contact-us/', '/contact/'], ['/contact-us', '/contact/'],
+  ['/about-us/', '/about/'], ['/about-us', '/about/'],
+  ['/privacy-policy/', '/privacy/'], ['/privacy-policy', '/privacy/'],
+];
+
 const STATUSES = ['live', 'pilot', 'prototype', 'in-development', 'archived'];
 const ACCESS = ['open', 'demo-login', 'sign-in', 'invite-only', 'unavailable'];
 
@@ -53,6 +61,8 @@ export function loadLocalEnv(file, env = process.env) {
   }
   return merged;
 }
+
+const SERVICE_PAGE_TOOLS = { 'power-bi-dashboards': 'Power BI', 'excel-dashboards': 'Microsoft Excel' };
 
 const TYPES = ['own-product', 'research', 'client', 'community', 'concept'];
 
@@ -76,6 +86,7 @@ export function validateProjects(data, { imageExists = () => true } = {}) {
     if (!['web', 'data', 'both'].includes(p.service)) errors.push(`${where}: service must be web, data or both`);
     if (!Array.isArray(p.categories) || !p.categories.length || p.categories.some((c) => !data.categories[c])) errors.push(`${where}: bad categories`);
     for (const k of ['features', 'tech', 'limitations', 'repos']) if (!Array.isArray(p[k])) errors.push(`${where}: ${k} must be an array`);
+    if (p.servicePage && !p.tech?.includes(SERVICE_PAGE_TOOLS[p.servicePage])) errors.push(`${where}: servicePage must match a tool listed in tech`);
     if (p.liveUrl && !/^https:\/\//.test(p.liveUrl)) errors.push(`${where}: liveUrl must be https`);
     if (p.publicSource && !/^https:\/\/github\.com\/dju78\/[\w.-]+$/.test(p.publicSource)) errors.push(`${where}: publicSource must be an exact public GitHub URL`);
     if (p.image && (!p.imageAlt || !p.caption)) errors.push(`${where}: image needs imageAlt and caption`);
@@ -92,6 +103,9 @@ async function writePage(rel, contents) {
   await writeFile(file, contents);
 }
 
+/** Fingerprint of what a visitor or search engine reads on a page. Spacing in the markup is ignored. */
+export const contentHash = (pg) => hash(JSON.stringify([pg.title, pg.description, pg.body.replace(/\s+/g, ' ')]));
+
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
 
 async function main() {
@@ -101,6 +115,9 @@ async function main() {
   for (const note of wa.notes) console.warn(`Warning: ${note}`);
   const projectData = await readJson('content/projects.json');
   const insights = await readJson('content/insights.json');
+  const books = await readJson('content/books.json');
+  const toolServices = await readJson('content/tool-services.json');
+  const lastmod = await readJson('content/lastmod.json');
 
   let all = projectData.projects;
   if (withDrafts && existsSync(join(root, 'drafts/drafts.json'))) {
@@ -111,6 +128,7 @@ async function main() {
   const errors = validateProjects({ ...projectData, projects: all }, {
     imageExists: (slug) => imageDirs.some((d) => existsSync(join(d, `${slug}.webp`)) && existsSync(join(d, `${slug}-640.webp`))),
   });
+  errors.push(...B.validateBooks(books, { coverExists: (f) => existsSync(join(root, 'static/img', f)) }));
   if (errors.length) {
     console.error(`Content errors:\n- ${errors.join('\n- ')}`);
     process.exit(1);
@@ -131,13 +149,15 @@ async function main() {
   await cp(join(root, 'src/js'), join(out, 'js'), { recursive: true });
   const assets = { css: cssName, js: '/js/site.js' };
 
-  const ctx = { site, projects, categories, checkedOn, insights };
+  const ctx = { site, projects, categories, checkedOn, insights, books, toolServices };
   const pages = [
     P.home(ctx),
-    P.books(ctx),
+    B.booksIndex(ctx),
+    ...books.books.map((b) => B.bookPage(b, ctx)),
     P.servicesIndex(ctx),
     P.serviceDetail('web', ctx),
     P.serviceDetail('data', ctx),
+    ...Object.keys(toolServices.services).map((key) => P.serviceDetail(key, ctx)),
     P.workIndex(ctx),
     ...projects.map((p) => ({ ...P.caseStudy(p, ctx), noindex: Boolean(p.draft) })),
     P.about(ctx),
@@ -153,11 +173,15 @@ async function main() {
   const indexable = pages.filter((p) => !p.noindex);
   await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexable.map((p) => `  <url><loc>${site.url}${p.path}</loc><lastmod>${checkedOn}</lastmod></url>`).join('\n')}
+${indexable.map((p) => `  <url><loc>${site.url}${p.path}</loc><lastmod>${lastmod.pages[p.path]?.date || checkedOn}</lastmod></url>`).join('\n')}
 </urlset>
 `);
   await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
-  await writeFile(join(out, '_redirects'), [...LEGACY_REDIRECTS, ...REMOVED_PROJECT_REDIRECTS].map(([from, to]) => `${from}  ${to}  301!`).join('\n') + '\n');
+  await writeFile(join(out, '_redirects'), [...LEGACY_REDIRECTS, ...REMOVED_PROJECT_REDIRECTS, ...COMMON_REDIRECTS].map(([from, to]) => `${from}  ${to}  301!`).join('\n') + '\n');
+
+  // `--manifest file` writes each indexable page's content fingerprint, for scripts/lastmod.mjs and the tests.
+  const manifestArg = args.indexOf('--manifest');
+  if (manifestArg >= 0) await writeFile(resolve(root, args[manifestArg + 1]), JSON.stringify(Object.fromEntries(indexable.map((p) => [p.path, contentHash(p)]))));
 
   const files = await countFiles(out);
   console.log(`Built ${pages.length} pages (${projects.length} projects${withDrafts ? ', drafts included' : ''}) and ${files} files into ${out}`);

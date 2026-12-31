@@ -1,6 +1,191 @@
 {
-  "_readme": "Articles are written in this file (body is an array of {h2} or {p} or {ul:[...]} blocks) and become /insights/<slug>/ pages. Publications link out to the original source.",
+  "_readme": "Articles are written in this file (body is an array of {h2} or {p} or {ul:[...]} blocks; {html} is a paragraph that contains links) and become /insights/<slug>/ pages. Publications link out to the original source.",
   "articles": [
+    {
+      "slug": "check-ai-generated-analysis",
+      "title": "How to check an AI generated analysis before you trust it",
+      "date": "2026-12-30",
+      "summary": "An AI tool can produce a tidy chart and a confident explanation from flawed data. These practical checks help you find problems before the numbers reach a decision.",
+      "body": [
+        {
+          "p": "AI tools are good at producing analysis that looks finished. The sentences are fluent, the chart has a title and the conclusion sounds reasonable. None of that tells you whether the numbers are right. Treat the result as a first draft from a quick assistant who does not know your business, then work through the checks below."
+        },
+        {
+          "h2": "1. Look at the source data first"
+        },
+        {
+          "p": "An analysis cannot be better than the data behind it. Before you read the conclusion, open the file that was used and ask:"
+        },
+        {
+          "ul": [
+            "Is it the right file, and does it cover the whole period?",
+            "Are there blank values, mixed date formats or categories spelled in different ways?",
+            "Did the tool read every row, or only part of the file?",
+            "Are the units consistent, such as pounds and pence, or days and hours?"
+          ]
+        },
+        {
+          "p": "Compare the number of rows in your source with the number the tool says it used. If it cannot tell you, treat that as a warning."
+        },
+        {
+          "h2": "2. Reproduce the main totals yourself"
+        },
+        {
+          "p": "Pick the two or three figures that matter most and calculate them another way. A SUM or a pivot table in Excel is often enough. Do not ask the same AI conversation to confirm its own answer, because it may repeat the mistake with more confidence."
+        },
+        {
+          "p": "Then compare the total with a source you already trust, such as an accounting report. A small difference may have a simple cause, but you should be able to name it."
+        },
+        {
+          "h2": "3. Search for duplicates and records that do not belong"
+        },
+        {
+          "p": "Duplicates are easy to miss because every row looks valid. They often appear when two exports overlap or when a table is joined to another with repeated keys. Count the unique order, customer or case numbers and compare that with the number of rows. Look for test records, cancelled orders and refunds too."
+        },
+        {
+          "h2": "An illustrative example"
+        },
+        {
+          "p": "This example is invented to show the method. A small online shop asks an AI tool to compare two months of sales. The tool reports that sales grew from £40,000 in May to £50,000 in June, a rise of 25%, and suggests that a new advert was the reason."
+        },
+        {
+          "p": "The owner checks the June file and finds overlapping exports that count £4,000 of orders twice. There is also a £1,000 test order. The May file has neither problem. The corrected June total is £45,000, so the rise is 12.5%, half of what was reported."
+        },
+        {
+          "p": "The explanation needs a check as well. Nothing in the file shows which customers saw the advert. The data supports the statement that sales rose. It does not show why."
+        },
+        {
+          "h2": "4. Ask what has been assumed"
+        },
+        {
+          "p": "Every analysis contains choices. The tool may have removed rows with missing values, treated a refund as a sale or decided that a month means the last 30 days. Ask it to list each assumption and each step, and read any code or formula it used. Then decide whether those choices match your own definitions."
+        },
+        {
+          "p": "Pay close attention to percentages. Check what the figure is a percentage of, and whether the group is large enough to support a conclusion. A change from two complaints to four is a doubling, but it may tell you very little."
+        },
+        {
+          "h2": "5. Separate the finding from the story"
+        },
+        {
+          "p": "Mark each sentence as either something the data shows or an explanation of it. Words such as \"because\", \"due to\" and \"driven by\" need evidence of their own. Ask what else could explain the same pattern, such as a price change, a holiday or a new way of recording data."
+        },
+        {
+          "h2": "6. Protect sensitive data"
+        },
+        {
+          "p": "This check comes before you upload anything. Find out what your organisation allows, where the tool stores data and whether your input could be used to train it. Remove names, contact details and account numbers unless there is a clear, permitted reason to include them. Often a summary table or a small synthetic sample is enough to get help with the method."
+        },
+        {
+          "h2": "7. Keep a short record"
+        },
+        {
+          "p": "Write down which file you used, what you asked, what you checked and what you changed. A few lines will do. If someone questions the figure next month, you can explain it without starting again."
+        },
+        {
+          "h2": "When is it ready to use?"
+        },
+        {
+          "p": "Match the effort to the decision. A rough idea for a team discussion needs less checking than a figure for a board, a funder or a customer. As a minimum, you should be able to say where the data came from, reproduce the main total and explain the limits. If you cannot, the analysis is not ready."
+        },
+        {
+          "html": "I cover this subject in more depth in <a href=\"/books/ai-for-analysts/\">AI for Analysts</a>, including prompts, validation, governance and communicating results."
+        }
+      ]
+    },
+    {
+      "slug": "power-bi-or-excel-dashboard",
+      "title": "Power BI or Excel: which dashboard does your small business need?",
+      "date": "2026-12-30",
+      "summary": "Both tools can produce a clear, useful dashboard. The right choice depends on who reads it, where the data comes from and who will look after it.",
+      "project": "brightway-sales-dashboard",
+      "body": [
+        {
+          "p": "Small businesses often ask for a Power BI dashboard when a tidy spreadsheet would do. Others stay with a spreadsheet long after it has become a weekly chore. Neither tool is better in every case, so it helps to start with how the report will be used."
+        },
+        {
+          "h2": "Start with the decision, not the software"
+        },
+        {
+          "p": "Before you compare features, write down the two or three decisions the dashboard should support. Which products should we reorder? Which area needs extra help this month? Are donations lower than they were at this time last year?"
+        },
+        {
+          "p": "Then list the people who will use the report and how often. A shop owner checking sales every Monday has different needs from five managers who each want to see their own region."
+        },
+        {
+          "h2": "When Excel is the sensible choice"
+        },
+        {
+          "p": "Excel is familiar, flexible and probably already on your computers. It tends to suit you when:"
+        },
+        {
+          "ul": [
+            "One person, or a small group, prepares and reads the report.",
+            "The data comes from a few files that arrive in a regular format.",
+            "People want to check a calculation, add a note or try a different assumption in the same file.",
+            "The report goes out as an attachment or is printed for a meeting."
+          ]
+        },
+        {
+          "html": "A good Excel dashboard is more than a sheet of charts. The raw data, the calculations and the summary should be kept apart, and the update should follow the same steps each time. My <a href=\"/work/brightway-sales-dashboard/\">Brightway sales dashboard</a> is an example. It is a portfolio concept using fictional retail data, and it uses Power Query to prepare monthly files, with slicers to filter the charts."
+        },
+        {
+          "p": "The weak point is control. Copies multiply, someone types over a formula, and two people arrive at a meeting with different totals. Large workbooks can also become slow. If that sounds familiar, a tidier workbook may fix it, or you may have outgrown the format."
+        },
+        {
+          "h2": "When Power BI is worth the extra setup"
+        },
+        {
+          "p": "Power BI is built for reports that people explore, not files that they edit. It tends to suit you when:"
+        },
+        {
+          "ul": [
+            "Several people need the same figures, and they need to trust that everyone sees the same version.",
+            "You combine data from more than one system, such as orders, staffing and finance.",
+            "Readers want to move from a summary to the detail by clicking on a region, product or month.",
+            "Different people should see different parts of the data."
+          ]
+        },
+        {
+          "html": "The <a href=\"/work/regional-mail-delivery-dashboard/\">regional mail delivery dashboard</a> in my portfolio shows this kind of use. It joins operations, staffing and finance records, then sets the number of late items beside the on-time rate. That matters because a busy region can have many late items without performing badly."
+        },
+        {
+          "html": "The cost is more setup and some learning. If you want to build reports yourself, my <a href=\"/books/power-bi/\">Power BI book</a> includes practical exercises and free datasets. Somebody has to understand how the tables relate and how each measure is defined. Sharing a report may also require paid licences. Microsoft changes its plans from time to time, so check the current terms for the number of people who need access before you decide."
+        },
+        {
+          "h2": "Five questions to help you choose"
+        },
+        {
+          "ul": [
+            "Who will read it? A few people who like spreadsheets points to Excel. A wider group that only needs to view and filter points to Power BI.",
+            "How many sources are there? One or two regular files are manageable in Excel. Several sources that must be matched are often easier to maintain in Power BI.",
+            "Do readers need to change the numbers? If they need to enter figures or test a budget, Excel is the natural place. Power BI is mainly for viewing and analysis.",
+            "Who will maintain it? Choose the tool that somebody in your team can look after once the person who built it has gone.",
+            "What happens if a figure is wrong? The more important the decision, the more you need agreed definitions, checks and one shared version, whichever tool you use."
+          ]
+        },
+        {
+          "h2": "You do not have to pick only one"
+        },
+        {
+          "p": "Many organisations can use both. Staff might keep a budget in Excel while Power BI reads that file and shows actual sales against it. You can also start with an Excel dashboard, find out which figures people really use, and move to Power BI later."
+        },
+        {
+          "h2": "Fix the data first"
+        },
+        {
+          "p": "Neither tool will rescue inconsistent data. If the same product has three spellings, or two departments count a sale on different dates, a new dashboard will simply show the confusion more clearly. Take one recent month and check it by hand. Look for duplicates, gaps and categories that do not match, and write down what each headline figure includes."
+        },
+        {
+          "h2": "A simple way to begin"
+        },
+        {
+          "p": "Sketch the dashboard on one sheet of paper. Limit it to a handful of figures, and write the question each one answers beside it. Collect a sample of the data and try to produce those figures once. If it is easy in Excel and only a few people need the result, stay there. If you are already struggling with versions, sources or sharing, look at Power BI."
+        },
+        {
+          "html": "If you would like help with either route, read about <a href=\"/services/power-bi-dashboards/\">Power BI dashboards for small businesses</a> or <a href=\"/services/excel-dashboards/\">Excel dashboards and reporting automation</a>. You can also <a href=\"/contact/?service=data\">describe what you have now</a>, and I will tell you which option looks simpler, including when that is the spreadsheet you already own."
+        }
+      ]
+    },
     {
       "slug": "fair-staff-metrics-in-care",
       "title": "Counting fairly: why staff quality metrics need a denominator",

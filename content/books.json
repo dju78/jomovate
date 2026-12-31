@@ -1,0 +1,591 @@
+{
+  "_readme": "Every published book. Fields ending in Html may contain links; all other text is escaped. Each entry becomes /books/<slug>/ and is listed on /books/. Give an ISBN, page count or date only when it is confirmed.",
+  "amazonAuthorUrl": "https://www.amazon.com/author/daramola_omoyele",
+  "books": [
+    {
+      "slug": "ai-for-analysts",
+      "group": "analytics",
+      "shortTitle": "AI for Analysts",
+      "fullTitle": "AI for Analysts: Using, Checking and Building AI in Data Analytics and Business Intelligence",
+      "heading": "AI for Analysts: Using, Checking and Building AI in Data Analytics and Business Intelligence",
+      "seoTitle": "AI for Analysts: AI for Data Analytics Book",
+      "seoDescription": "A practical book on using AI in data analytics and business intelligence: prompts, data preparation, checking AI output, governance and clear reporting.",
+      "eyebrow": "Jomovate Learning",
+      "published": "2026-12-25",
+      "cover": {
+        "file": "ai-for-analysts-cover.jpg",
+        "width": 618,
+        "height": 992,
+        "alt": "Cover of AI for Analysts: Using, Checking and Building AI in Data Analytics and Business Intelligence"
+      },
+      "intro": "AI can draft a query, summarise a table or suggest an explanation in seconds. It can also be confidently wrong. This book treats AI as an assistant whose work must be checked, and keeps the analyst responsible for the conclusion.",
+      "cardSummary": "Put AI to work on real analytical tasks, and learn how to tell when its answer should not be used.",
+      "learnHeading": "Use AI, check it and build with it",
+      "learn": [
+        [
+          "Write prompts for analytical work",
+          "Give an AI tool the context, definitions and limits it needs for a specific analytical task."
+        ],
+        [
+          "Prepare and explore data",
+          "Use AI to support data preparation, exploration and interpretation without handing over the judgement."
+        ],
+        [
+          "Support reporting and automation",
+          "See where AI can help with regular reporting and repeated steps in business intelligence work."
+        ],
+        [
+          "Spot misleading output",
+          "Recognise answers that look convincing but are inaccurate, incomplete or poorly supported."
+        ],
+        [
+          "Validate the result",
+          "Combine checks with professional judgement before a figure reaches a decision-maker."
+        ],
+        [
+          "Work responsibly",
+          "Consider governance, privacy and ethics, and communicate findings honestly."
+        ]
+      ],
+      "audienceHeading": "For people who answer for the numbers",
+      "audience": [
+        "Data, BI, business and reporting analysts",
+        "Finance and accounting professionals",
+        "Researchers, economists and policy analysts",
+        "Managers who receive or commission analysis",
+        "Students and graduates preparing for analytical work"
+      ],
+      "audienceNoteHtml": "For a short introduction to the checking side, read <a href=\"/insights/check-ai-generated-analysis/\">how to check an AI generated analysis before you trust it</a>.",
+      "editions": [
+        {
+          "format": "Paperback",
+          "url": "https://www.amazon.co.uk/dp/B0HXRSFTMS",
+          "isbn": "979-8156625093",
+          "pages": 500
+        },
+        {
+          "format": "Hardcover",
+          "url": "https://www.amazon.co.uk/dp/B0HXRF382G",
+          "isbn": "979-8156641505",
+          "pages": 460
+        },
+        {
+          "format": "Kindle",
+          "url": "https://www.amazon.co.uk/dp/B0HXRCWFNT"
+        }
+      ],
+      "faqHtml": [
+        [
+          "Is this only a book of prompts?",
+          "No. Prompts are one topic. The book also covers data preparation, interpretation, reporting, validation, governance, privacy and ethics."
+        ],
+        [
+          "Is it useful outside a data team?",
+          "Yes. It is also written for finance and accounting professionals, researchers, economists, policy analysts and managers."
+        ],
+        [
+          "Does it say AI can replace an analyst?",
+          "No. A central theme is checking AI output with professional judgement before it is used."
+        ],
+        [
+          "Why do the paperback and hardcover have different page counts?",
+          "The paperback has 500 pages and the hardcover has 460. Print formats are laid out separately, so check the edition details on Amazon before you order."
+        ]
+      ]
+    },
+    {
+      "slug": "business-intelligence",
+      "group": "analytics",
+      "shortTitle": "Business Intelligence",
+      "fullTitle": "Business Intelligence: From Trusted Data to Strategic Decisions",
+      "heading": "Business Intelligence: From Trusted Data to Strategic Decisions",
+      "subtitle": "A Professional Guide to Performance Analytics, Reporting, Governance and Decision-Making",
+      "alternativeHeadline": "A Professional Guide to Performance Analytics, Reporting, Governance and Decision-Making",
+      "seoTitle": "Business Intelligence Book: KPIs and Dashboards",
+      "seoDescription": "A 556-page business intelligence book and KPI and dashboard reporting guide, covering data quality, governance, forecasting and decisions. See the editions.",
+      "eyebrow": "Jomovate Learning",
+      "published": "2026-12-21",
+      "cover": {
+        "file": "business-intelligence-cover.jpg",
+        "width": 703,
+        "height": 1000,
+        "alt": "Cover of Business Intelligence: From Trusted Data to Strategic Decisions"
+      },
+      "intro": "A 556-page professional guide that connects analytical tools with organisational decisions. Across 39 chapters, worked examples, original diagrams and realistic case studies cover the path from a reliable data model to a report that operational and strategic audiences can use.",
+      "cardSummary": "Connect reliable data, performance analytics and governance with real decisions.",
+      "recordUrl": "https://omoyelejd.co.uk/business-intelligence-trusted-data-strategic-decisions",
+      "learnHeading": "From a trusted figure to a sound decision",
+      "learn": [
+        [
+          "Data you can rely on",
+          "Build reliable data models and deal with data quality before it damages a report."
+        ],
+        [
+          "KPIs and dashboards",
+          "Choose performance measures and present them in dashboards and reports with a clear purpose."
+        ],
+        [
+          "Governance",
+          "Treat ownership, definitions and control of data as part of reporting, not an afterthought."
+        ],
+        [
+          "Forecasting and resources",
+          "Use forecasting and resource management to look ahead as well as back."
+        ],
+        [
+          "Performance evaluation",
+          "Assess how an organisation is performing and explain what the evidence supports."
+        ],
+        [
+          "Applied tools",
+          "See Power BI, SQL, Excel, DAX and Power Query used as parts of one reporting process."
+        ]
+      ],
+      "audienceHeading": "For people who connect reporting with decisions",
+      "audience": [
+        "Analysts who want to look beyond a single tool",
+        "People responsible for KPIs, dashboards or performance reports",
+        "Managers who need to question and use the figures they are given",
+        "Anyone improving data quality or governance alongside reporting"
+      ],
+      "audienceNoteHtml": "For one example of why the choice of measure matters, read <a href=\"/insights/fair-staff-metrics-in-care/\">why staff quality metrics need a denominator</a>.",
+      "editions": [
+        {
+          "format": "Paperback",
+          "url": "https://www.amazon.co.uk/dp/B0HX4MSWHD",
+          "isbn": "979-8155225959",
+          "pages": 556
+        },
+        {
+          "format": "Kindle",
+          "url": "https://www.amazon.co.uk/dp/B0HVBMJF7F"
+        }
+      ],
+      "faqHtml": [
+        [
+          "Does the book cover KPIs and dashboard reporting?",
+          "Yes. KPIs, dashboards and reporting are covered together with the data quality and governance that they depend on."
+        ],
+        [
+          "Which tools does it use?",
+          "It applies Power BI, SQL, Excel, DAX and Power Query. The focus is on how the tools support decisions, not on the features of one product."
+        ],
+        [
+          "How is it different from the Power BI book?",
+          "This book takes the wider view: governance, forecasting, resource management and performance evaluation. The <a href=\"/books/power-bi/\">Power BI book</a> concentrates on practical exercises in one tool."
+        ],
+        [
+          "How long is it?",
+          "The paperback has 556 pages and the book has 39 chapters."
+        ]
+      ]
+    },
+    {
+      "slug": "power-bi",
+      "group": "analytics",
+      "shortTitle": "Power BI for Business Intelligence and Data Analytics",
+      "fullTitle": "Power BI for Business Intelligence and Data Analytics: From Raw Data to Professional Dashboards",
+      "heading": "Power BI for Business Intelligence and Data Analytics: From Raw Data to Professional Dashboards",
+      "seoTitle": "Power BI for Business Intelligence: Book and Datasets",
+      "seoDescription": "Learn Power BI with practice datasets. A nine-chapter Power BI book covering Power Query, data models, DAX and dashboards, with free companion downloads.",
+      "eyebrow": "Jomovate Learning",
+      "cover": {
+        "file": "power-bi-cover.jpg",
+        "width": 592,
+        "height": 860,
+        "alt": "Cover of Power BI for Business Intelligence and Data Analytics: From Raw Data to Professional Dashboards"
+      },
+      "intro": "This is a book to work through with Power BI open. Its nine chapters follow one workflow, from a business question and a messy file to a report you can explain, with synthetic datasets to practise on.",
+      "cardSummary": "Learn the analytical workflow through practical exercises, clear business questions and projects you can explain.",
+      "learnHeading": "Follow the complete analytical workflow",
+      "learn": [
+        [
+          "Prepare and model",
+          "Define KPIs, clean messy data with Power Query, create relationships and build a reliable data model."
+        ],
+        [
+          "Analyse and report",
+          "Build DAX measures, sales dashboards, survey analysis and financial and operational reports."
+        ],
+        [
+          "Communicate and progress",
+          "Explain findings, document limitations and develop portfolio projects for professional conversations."
+        ]
+      ],
+      "audienceHeading": "For people who learn by building",
+      "audience": [
+        "Learners who want to practise Power BI on realistic business questions",
+        "Analysts who want to connect Power BI techniques to research and performance reporting",
+        "Anyone preparing portfolio projects they can explain in a professional conversation"
+      ],
+      "audienceNoteHtml": "Still deciding on a tool? Read <a href=\"/insights/power-bi-or-excel-dashboard/\">Power BI or Excel: which dashboard does your small business need?</a> If you would like a report built for you, see <a href=\"/services/power-bi-dashboards/\">Power BI dashboards for small businesses</a>.",
+      "companion": {
+        "heading": "Practise with free companion resources",
+        "paragraphs": [
+          "Northstar Retail, Riverton College and Cedarbridge provide independent case studies. Brightway Home provides a continuing workshop across the learning journey.",
+          "The Learning Hub offers nine download packs, including synthetic practice datasets, answer keys and optional communication and portfolio toolkits. The companion resources are free to access."
+        ],
+        "url": "https://learn.jomovate.com/power-bi-book/",
+        "label": "Browse datasets and chapter downloads"
+      },
+      "editions": [
+        {
+          "format": "Paperback",
+          "url": "https://www.amazon.co.uk/dp/B0HRCGMWMF",
+          "pages": 442
+        },
+        {
+          "format": "Hardcover",
+          "url": "https://www.amazon.co.uk/dp/B0HSKSC4Q8"
+        },
+        {
+          "format": "Kindle",
+          "url": "https://www.amazon.co.uk/dp/B0HRCSL4DX"
+        }
+      ],
+      "faqHtml": [
+        [
+          "What software do I need?",
+          "Use Power BI Desktop on Windows for the exercises. Some optional publishing exercises require the Power BI service and suitable permissions."
+        ],
+        [
+          "Do the free resources include the full book?",
+          "No. The Learning Hub provides companion datasets and toolkits for practising alongside the book."
+        ],
+        [
+          "Are the datasets real company data?",
+          "No. The practice datasets are synthetic, so you can use them without handling anyone's confidential information."
+        ],
+        [
+          "How do I get help or report a correction?",
+          "Email <a href=\"mailto:info@jomovate.com?subject=Power%20BI%20book%20support\">info@jomovate.com</a> and include the chapter, exercise and a description of the issue."
+        ]
+      ],
+      "disclaimer": "Independent educational publication. Not endorsed by Microsoft."
+    },
+    {
+      "slug": "making-tax-digital",
+      "group": "policy",
+      "shortTitle": "Making Tax Digital for Self-Employed Workers and Landlords",
+      "fullTitle": "Making Tax Digital for Self-Employed Workers and Landlords: A Practical Guide to Avoiding Reporting Errors, Software Mistakes and HMRC Compliance Risks",
+      "heading": "Making Tax Digital for Self-Employed Workers and Landlords",
+      "subtitle": "A Practical Guide to Avoiding Reporting Errors, Software Mistakes and HMRC Compliance Risks",
+      "seoTitle": "Making Tax Digital Book: Landlords and Self-Employed",
+      "seoDescription": "An MTD for Income Tax guide for landlords and self-employed workers: quarterly updates, record keeping, software errors, expenses and a thirty day action plan.",
+      "eyebrow": "UK tax and record keeping",
+      "published": "2026",
+      "cover": {
+        "file": "making-tax-digital-book-cover.jpg",
+        "width": 618,
+        "height": 992,
+        "alt": "Cover of Making Tax Digital for Self-Employed Workers and Landlords: A Practical Guide to Avoiding Reporting Errors, Software Mistakes and HMRC Compliance Risks"
+      },
+      "intro": "Making Tax Digital for Income Tax changes how records are kept and when figures are sent to HMRC. This guide explains the routine in practical terms, from deciding whether the rules apply to you through to the adjustments at the end of the year.",
+      "cardSummary": "Understand quarterly updates, keep better digital records and catch common bookkeeping errors early.",
+      "recordUrl": "https://omoyelejd.co.uk/making-tax-digital-practical-guide",
+      "heroNoteHtml": "This book is general information, not tax advice for a specific situation. Rules change, so check the current official guidance on <a href=\"https://www.gov.uk/\">GOV.UK</a>.",
+      "learnHeading": "From first record to year end",
+      "learn": [
+        [
+          "Updates and tax returns",
+          "Understand how a quarterly update differs from a tax return, and what each one is for."
+        ],
+        [
+          "Qualifying income",
+          "See how qualifying income is worked out and how it relates to the thresholds that decide who is included."
+        ],
+        [
+          "The yearly cycle",
+          "Follow quarterly submissions through to the adjustments made at year end."
+        ],
+        [
+          "Recording errors",
+          "Recognise common mistakes in recording income and expenses, including misclassification in QuickBooks, FreeAgent and Xero."
+        ],
+        [
+          "Expenses and allowances",
+          "Learn about legitimate expenses and capital allowances that people often under-claim."
+        ],
+        [
+          "Records and next steps",
+          "Use record keeping templates and a thirty day action plan, and understand compliance risk signals and HMRC Connect."
+        ]
+      ],
+      "audienceHeading": "For people who report their own income",
+      "audience": [
+        "Self-employed workers and sole traders",
+        "Landlords who receive rental income",
+        "Bookkeepers and advisers who support them"
+      ],
+      "audienceNoteHtml": "If you run a small company or want to understand compliance checks more widely, see <a href=\"/books/hmrc-investigations/\">How HMRC Really Selects Businesses for Investigation</a>.",
+      "editions": [
+        {
+          "format": "Paperback",
+          "url": "https://www.amazon.co.uk/dp/B0H21N2W7T"
+        },
+        {
+          "format": "Hardcover",
+          "url": "https://www.amazon.co.uk/dp/B0H21ZXZJ8"
+        },
+        {
+          "format": "Kindle",
+          "url": "https://www.amazon.co.uk/dp/B0H1QGNNPG"
+        }
+      ],
+      "faqHtml": [
+        [
+          "Does the book explain whether Making Tax Digital applies to me?",
+          "It explains how qualifying income and the thresholds work. Because the rules can change, confirm your own position using current GOV.UK guidance."
+        ],
+        [
+          "Does it cover particular bookkeeping software?",
+          "Yes. It discusses misclassification risks in QuickBooks, FreeAgent and Xero. It is not an official guide from any of those companies."
+        ],
+        [
+          "Is there anything practical to use straight away?",
+          "Yes. The book includes record keeping templates and a thirty day action plan."
+        ]
+      ],
+      "disclaimer": "Independent publication. Not affiliated with or endorsed by HMRC or any software provider."
+    },
+    {
+      "slug": "hmrc-investigations",
+      "group": "policy",
+      "shortTitle": "How HMRC Really Selects Businesses for Investigation",
+      "fullTitle": "How HMRC Really Selects Businesses for Investigation: The Hidden Triggers, Risk Signals, and Tax Mistakes That Put UK SMEs on HMRC's Radar",
+      "heading": "How HMRC Really Selects Businesses for Investigation",
+      "subtitle": "The Hidden Triggers, Risk Signals, and Tax Mistakes That Put UK SMEs on HMRC's Radar",
+      "seoTitle": "HMRC Tax Investigation Book for UK Small Businesses",
+      "seoDescription": "What triggers an HMRC investigation? A book for UK business owners and advisers on risk signals, VAT and self assessment errors, and keeping accurate records.",
+      "eyebrow": "UK tax compliance",
+      "published": "2026",
+      "cover": {
+        "file": "hmrc-investigations-cover.jpg",
+        "width": 622,
+        "height": 992,
+        "alt": "Cover of How HMRC Really Selects Businesses for Investigation: The Hidden Triggers, Risk Signals, and Tax Mistakes That Put UK SMEs on HMRC's Radar"
+      },
+      "intro": "Many tax problems begin with ordinary mistakes: figures that do not agree, records that are incomplete or a return completed in a hurry. This book explains HMRC's risk based approach to compliance so that businesses can report accurately, keep good evidence and put errors right.",
+      "cardSummary": "Learn how a risk based approach to compliance works, so you can keep accurate records and correct mistakes early.",
+      "recordUrl": "https://omoyelejd.co.uk/how-hmrc-selects-businesses-investigation",
+      "heroNoteHtml": "This book is general information, not tax advice for a specific situation. Rules change, so check the current official guidance on <a href=\"https://www.gov.uk/\">GOV.UK</a>.",
+      "learnHeading": "Understand the signals and improve your records",
+      "learn": [
+        [
+          "Risk based compliance",
+          "Understand the approach HMRC takes when it decides where to look more closely."
+        ],
+        [
+          "Types of indicator",
+          "See how behavioural, financial and data driven indicators can point to a possible problem."
+        ],
+        [
+          "Self assessment errors",
+          "Identify mistakes in self assessment returns that are better found before you submit."
+        ],
+        [
+          "VAT discrepancies",
+          "Learn why VAT figures may not agree with other records, and why the difference needs an explanation."
+        ],
+        [
+          "Making Tax Digital gaps",
+          "Check for gaps in digital record keeping and reporting."
+        ]
+      ],
+      "audienceHeading": "For businesses that want to get it right",
+      "audience": [
+        "Owners and directors of small and medium-sized UK businesses",
+        "Accountants, bookkeepers and advisers who help clients comply",
+        "Finance staff who prepare or check the figures behind a return"
+      ],
+      "audienceNoteHtml": "If you are self-employed or a landlord, <a href=\"/books/making-tax-digital/\">Making Tax Digital for Self-Employed Workers and Landlords</a> covers digital records and quarterly updates in more detail.",
+      "editions": [
+        {
+          "format": "Paperback",
+          "url": "https://www.amazon.co.uk/dp/B0GKX12DYD"
+        },
+        {
+          "format": "Hardcover",
+          "url": "https://www.amazon.co.uk/dp/B0GL1YXHBT"
+        },
+        {
+          "format": "Kindle",
+          "url": "https://www.amazon.co.uk/dp/B0GKWW198L"
+        }
+      ],
+      "faqHtml": [
+        [
+          "What triggers an HMRC investigation?",
+          "The book discusses behavioural, financial and data driven indicators, including self assessment errors and VAT discrepancies. An indicator does not prove that a business has done something wrong."
+        ],
+        [
+          "Is this book about avoiding HMRC?",
+          "No. It is about accurate records, correct reporting and dealing with mistakes openly."
+        ],
+        [
+          "Is it official HMRC guidance?",
+          "No. It is an independent book and is not affiliated with HMRC. Official guidance is published on GOV.UK."
+        ],
+        [
+          "What if HMRC has already contacted me?",
+          "Read the letter carefully, note any deadline and consider speaking to a qualified tax adviser. A general book cannot assess your own case."
+        ]
+      ],
+      "disclaimer": "Independent publication. Not affiliated with or endorsed by HMRC."
+    },
+    {
+      "slug": "nigerian-sme-tax-compliance",
+      "group": "policy",
+      "shortTitle": "Nigerian SME Tax Compliance and Investigation Handbook",
+      "fullTitle": "Nigerian SME Tax Compliance and Investigation Handbook: How Business Owners, Accountants and Startups Can Handle Tax Queries, Audits and Assessments in Nigeria",
+      "heading": "Nigerian SME Tax Compliance and Investigation Handbook",
+      "subtitle": "How Business Owners, Accountants and Startups Can Handle Tax Queries, Audits and Assessments in Nigeria",
+      "seoTitle": "Nigerian SME Tax Compliance Book: Audits and Queries",
+      "seoDescription": "A Nigerian SME tax compliance book and tax audit guide for business owners, accountants and startups, covering queries, assessments, objections and disputes.",
+      "eyebrow": "Nigerian tax compliance",
+      "published": "2026",
+      "cover": {
+        "file": "nigerian-sme-tax-compliance-cover.jpg",
+        "width": 551,
+        "height": 800,
+        "alt": "Cover of the Nigerian SME Tax Compliance and Investigation Handbook by Daramola Joseph Omoyele"
+      },
+      "intro": "A letter from a tax authority is easier to handle when you understand the process behind it. This handbook takes small businesses in Nigeria through the main stages, from a first query to an objection or dispute, and explains how to deal with federal and state tax authorities.",
+      "cardSummary": "Know what to expect from a tax query, audit or assessment in Nigeria, and how to respond in an orderly way.",
+      "recordUrl": "https://omoyelejd.co.uk/nigerian-sme-tax-compliance-handbook",
+      "heroNoteHtml": "This book is general information, not tax advice for a specific situation. Rules and institutions change, so check current official guidance from the relevant federal or state tax authority.",
+      "learnHeading": "Each stage of the process",
+      "learn": [
+        [
+          "Tax queries",
+          "Understand what a query is asking for and how to prepare a clear reply."
+        ],
+        [
+          "Audits",
+          "Know what a tax audit involves and why organised records matter."
+        ],
+        [
+          "Assessments",
+          "Read an assessment and compare it with your own figures."
+        ],
+        [
+          "Objections and disputes",
+          "Learn how objections and dispute resolution fit into the process."
+        ],
+        [
+          "Dealing with authorities",
+          "Communicate with federal and state tax authorities in an organised way."
+        ]
+      ],
+      "audienceHeading": "For small businesses in Nigeria and their advisers",
+      "audience": [
+        "Owners of small and medium-sized businesses",
+        "Accountants who support clients through queries and audits",
+        "Startup founders setting up their tax records"
+      ],
+      "audienceNoteHtml": "This handbook is about Nigeria only. For the UK, see the books on <a href=\"/books/making-tax-digital/\">Making Tax Digital</a> and <a href=\"/books/hmrc-investigations/\">HMRC investigations</a>.",
+      "editions": [
+        {
+          "format": "Paperback",
+          "url": "https://www.amazon.co.uk/dp/B0GNML97C6"
+        },
+        {
+          "format": "Kindle",
+          "url": "https://www.amazon.co.uk/dp/B0GNKM8XS1"
+        }
+      ],
+      "faqHtml": [
+        [
+          "Is the book only for accountants?",
+          "No. It is also written for business owners and startups."
+        ],
+        [
+          "Does it cover both federal and state taxes?",
+          "It covers dealing with federal and state tax authorities. Check which authority is responsible for the tax in question before you respond."
+        ],
+        [
+          "Does it explain how to challenge an assessment?",
+          "Yes. Objections and dispute resolution are among the topics covered. For a live dispute, speak to a qualified adviser in Nigeria."
+        ]
+      ],
+      "disclaimer": "Independent publication. Not affiliated with or endorsed by any tax authority."
+    },
+    {
+      "slug": "altar-of-accountability",
+      "group": "policy",
+      "shortTitle": "The Altar of Accountability",
+      "fullTitle": "The Altar of Accountability: A Public-Interest Examination of Institutional Religion, Accountability, and Social Justice",
+      "heading": "The Altar of Accountability",
+      "subtitle": "A Public-Interest Examination of Institutional Religion, Accountability, and Social Justice",
+      "seoTitle": "The Altar of Accountability: Religion and Governance",
+      "seoDescription": "A book on religion and governance in Nigeria. It uses political economy and institutional analysis to examine religious institutions, accountability and justice.",
+      "eyebrow": "Public policy",
+      "published": "2026",
+      "cover": {
+        "file": "altar-of-accountability-cover.jpg",
+        "width": 562,
+        "height": 800,
+        "alt": "Book cover reading Faith, Power, and the Nigerian Reality: The Altar of Accountability, by Daramola Joseph Omoyele"
+      },
+      "intro": "Religious institutions have an important place in Nigerian public life. This book looks at them as institutions, asking how they relate to governance, accountability and social justice. Its subject is how organisations work, not whether any faith or belief is true.",
+      "cardSummary": "A study of religious institutions in Nigeria and their relationship to governance, accountability and social justice.",
+      "recordUrl": "https://omoyelejd.co.uk/altar-of-accountability",
+      "learnEyebrow": "What it covers",
+      "learnHeading": "Questions the book examines",
+      "learn": [
+        [
+          "Religion as an institution",
+          "Consider the institutional role of religion in Nigeria, separately from questions of personal belief."
+        ],
+        [
+          "Governance",
+          "Examine how religious institutions and systems of governance relate to one another."
+        ],
+        [
+          "Accountability",
+          "Ask what accountability means for institutions that hold public trust."
+        ],
+        [
+          "Social justice",
+          "Explore the connection between institutional conduct and social justice."
+        ],
+        [
+          "Method",
+          "See political economy and institutional analysis applied to a sensitive public question."
+        ]
+      ],
+      "audienceHeading": "For readers interested in institutions and public life",
+      "audience": [
+        "Students and researchers of political economy, governance or religion",
+        "People working in public policy or civil society",
+        "Members and leaders of religious organisations interested in accountability",
+        "General readers who want to understand the debate in Nigeria"
+      ],
+      "audienceNoteHtml": "The author has also published research on religion as an economic institution. It is listed with other work under <a href=\"/insights/\">Insights</a>.",
+      "editions": [
+        {
+          "format": "Paperback",
+          "url": "https://www.amazon.co.uk/dp/B0GL37765P"
+        },
+        {
+          "format": "Kindle",
+          "url": "https://www.amazon.co.uk/dp/B0GKWW61KZ"
+        }
+      ],
+      "faqHtml": [
+        [
+          "Is the book for or against religion?",
+          "Neither. It examines institutions and accountability, and does not judge personal faith."
+        ],
+        [
+          "Which country does it focus on?",
+          "Nigeria."
+        ],
+        [
+          "What approach does it use?",
+          "It draws on political economy and institutional analysis."
+        ]
+      ]
+    }
+  ]
+}

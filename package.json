@@ -10,6 +10,7 @@
     "build:drafts": "node scripts/build.mjs --drafts",
     "serve": "node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs",
+    "lastmod": "node scripts/lastmod.mjs",
     "check-links": "node scripts/check-links.mjs"
   }
 }

@@ -1,6 +1,7 @@
 // Page builders. Each returns { path, title, description, body, ... } for `page()` in layout.mjs.
 import { esc, html, icon, projectLabels, statusBadge, picture, placeholder, projectCard, cta, breadcrumbs, STATUS_LABELS, TYPE_LABELS, ACCESS_LABELS, accessLabel, emailLink, waChat, waChannel } from './layout.mjs';
 import { DRAFTS } from './whatsapp.mjs';
+import { homeBookFeature } from './books.mjs';
 
 const PROCESS = [
   ['Understand', 'Clarify the problem, users and desired outcomes.'],
@@ -9,17 +10,17 @@ const PROCESS = [
   ['Launch and support', 'Prepare handover and agree any ongoing support.'],
 ];
 
-// Homepage service grid, in priority order: data services first, websites last.
+// Homepage service grid, in priority order: data services first, websites last. Descriptions may contain links.
 const HOME_SERVICES = [
   ['Data Analytics & Insights', 'Turn raw data into useful evidence through data cleaning, statistical analysis, trend analysis and clear reporting.', 'data-analysis'],
-  ['Dashboards & Business Intelligence', 'Track performance with interactive dashboards, KPI monitoring and automated reports that support everyday decisions.', 'data-analysis'],
+  ['Dashboards & Business Intelligence', 'Track performance with interactive <a href="/services/power-bi-dashboards/">Power BI dashboards</a>, <a href="/services/excel-dashboards/">Excel dashboards</a> and automated reports that support everyday decisions.', 'data-analysis'],
   ['Research & Evaluation', 'Answer important questions through survey analysis, economic research and evaluation of outcomes and impact.', 'data-analysis'],
   ['Web & Mobile Applications', 'Develop custom web tools for desktop and mobile, including client portals, reporting systems, calculators, booking tools and business applications.', 'web-development'],
   ['Workflow Automation & Integration', 'Reduce repetitive administration, streamline data collection and connect tools to improve everyday workflows.', 'web-development'],
   ['Professional Websites', 'Create clear, accessible, mobile friendly websites that communicate services and help customers take action.', 'web-development'],
 ];
 
-const processList = () => html`<ol class="process">${PROCESS.map(([t, d], i) => html`<li><span class="process-step" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></li>`)}</ol>`;
+const processList = (steps = PROCESS) => html`<ol class="process">${steps.map(([t, d], i) => html`<li><span class="process-step" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></li>`)}</ol>`;
 
 const orgLd = (site) => ({
   '@context': 'https://schema.org',
@@ -45,20 +46,20 @@ const personLd = (site) => ({
   sameAs: [site.founder.portfolio, site.founder.research, site.founder.github, site.founder.orcid],
 });
 
-const crumbLd = (site, items) => ({
+export const crumbLd = (site, items) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.label, item: site.url + it.href })),
 });
 
 // ---------------------------------------------------------------- Home
-export function home({ site, projects, categories }) {
+export function home({ site, projects, categories, books }) {
   const featured = projects.filter((p) => p.featured);
   const count = projects.length;
   return {
     path: '/',
-    title: 'Jomovate Digital Labs | Data analytics & digital product studio',
-    description: 'Data analysis, dashboards and research, plus custom web applications, workflow automation and websites. A founder-led UK studio helping businesses and organisations turn data into decisions.',
+    title: 'Power BI & Excel Dashboards, Web Apps | Jomovate Digital Labs',
+    description: 'Power BI and Excel dashboards, data analysis and custom web apps for UK businesses. Jomovate Digital Labs is founder-led, with clear written quotes.',
     active: 'home',
     jsonLd: [orgLd(site), personLd(site)],
     body: html`
@@ -78,17 +79,7 @@ export function home({ site, projects, categories }) {
   </div>
 </section>
 
-<section class="section book-feature" aria-labelledby="book-feature-title">
-  <div class="container">
-    <div class="book-highlight">
-      <img class="book-cover" src="/img/business-intelligence-cover.jpg" width="703" height="1000" alt="Cover of Business Intelligence: From Trusted Data to Strategic Decisions" loading="lazy">
-      <div><p class="eyebrow">Jomovate Learning · Latest publication</p>
-      <h2 id="book-feature-title">Business Intelligence: From Trusted Data to Strategic Decisions</h2>
-      <p class="section-intro">A Professional Guide to Performance Analytics, Reporting, Governance and Decision-Making. Connect reliable data, performance analytics and governance with real decisions. Published 21 December 2026 · 556 pages.</p>
-      <div class="actions"><a class="btn btn-primary" href="/books/#business-intelligence">Explore the book</a><a class="btn btn-secondary" href="https://www.amazon.co.uk/dp/B0HX4MSWHD" target="_blank" rel="noopener">Buy on Amazon UK</a><a class="btn btn-secondary" href="https://www.amazon.com/author/daramola_omoyele" target="_blank" rel="noopener noreferrer">View all books on Amazon</a></div></div>
-    </div>
-  </div>
-</section>
+${homeBookFeature(books)}
 
 <section class="section section-tint" aria-labelledby="services-title">
   <div class="container">
@@ -102,7 +93,7 @@ export function home({ site, projects, categories }) {
     </div>
     <div class="service-grid">${HOME_SERVICES.map(([t, d, slug]) => html`<article class="service-card">
       <h3><a href="/services/${slug}/">${esc(t)}</a></h3>
-      <p>${esc(d)}</p>
+      <p>${d}</p>
     </article>`)}</div>
   </div>
 </section>
@@ -196,11 +187,13 @@ const SERVICES = {
     offers: [
       ['Data cleaning and quality checks', 'Find and fix duplicates, gaps, unit errors and inconsistent categories, with a record of every change.'],
       ['Analysis', 'Descriptive and statistical analysis in SQL, R, Python or Excel: trends, comparisons, drivers and forecasts, with assumptions stated.'],
-      ['Dashboards', 'Power BI, Tableau or web dashboards built around the decisions your team makes each week.'],
+      ['Dashboards', 'Power BI, Tableau or web dashboards built around the decisions your team makes each week. Read more about <a href="/services/power-bi-dashboards/">Power BI dashboards</a> and <a href="/services/excel-dashboards/">Excel dashboards</a>.'],
       ['Survey analysis', 'Questionnaire data cleaned, weighted where appropriate, analysed and written up in plain English.'],
       ['Research and evaluation', 'Economic research and evaluation of outcomes and impact, with methods, assumptions and limitations stated.'],
       ['Reporting automation', 'Recurring reports produced automatically from your data, so the numbers are consistent every month.'],
     ],
+    overviewNote: 'Looking for a particular tool? See <a href="/services/power-bi-dashboards/">Power BI dashboards for small businesses</a> or <a href="/services/excel-dashboards/">Excel dashboards and reporting automation</a>. If you would rather learn to do it yourself, see my <a href="/books/">books on analytics and Power BI</a>.',
+    offersNote: 'Prefer to develop these skills in your own team? I have written <a href="/books/">three books on AI for analysts, business intelligence and Power BI</a>.',
     deliverables: ['A short data-quality summary', 'Analysis with methods and assumptions stated', 'Charts that follow accessibility good practice', 'A written summary for non-specialists', 'Reusable code, queries or workbook', 'A walkthrough session on request'],
     tools: ['SQL', 'R', 'Python (pandas, statsmodels)', 'Excel', 'Power BI', 'Tableau', 'Streamlit'],
     need: ['The question you need answered', 'Access to the data, or a sample to start', 'Who will read the results', 'Any data-protection constraints (personal data stays out of shared samples)'],
@@ -234,6 +227,7 @@ export function servicesIndex({ site, projects, categories }) {
           <h2><a href="/services/${s.slug}/">${s.title}</a></h2>
           <p>${s.intro}</p>
           <ul class="ticks">${s.offers.map(([t]) => html`<li>${icon.check} ${t}</li>`)}</ul>
+          ${s.overviewNote ? html`<p>${s.overviewNote}</p>` : ''}
           <div class="actions"><a class="btn btn-primary" href="/services/${s.slug}/">Explore ${s.short.toLowerCase()}</a></div>
         </div>
         <div class="related-mini">
@@ -256,18 +250,22 @@ export function servicesIndex({ site, projects, categories }) {
   };
 }
 
-export function serviceDetail(key, { site, projects, categories }) {
-  const s = SERVICES[key];
+// Core services come from SERVICES; pages for one dashboard tool come from content/tool-services.json and use the data service for enquiries.
+export function serviceDetail(key, { site, projects, categories, toolServices }) {
+  const tool = toolServices.services[key];
+  const s = tool || SERVICES[key];
+  const enquiry = tool ? 'data' : key;
+  const place = tool ? s.slug.replace(/-dashboards$/, '') : key;
   // Lead with work a visitor can open today; projects with no working demo stay on /work/ only.
   const ACCESS_ORDER = ['open', 'demo-login', 'invite-only', 'sign-in'];
-  const related = projects
+  const related = tool ? s.related.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean) : projects
     .filter((p) => (p.service === key || p.service === 'both') && ACCESS_ORDER.includes(p.access))
     .sort((a, b) => ACCESS_ORDER.indexOf(a.access) - ACCESS_ORDER.indexOf(b.access) || Number(!!b.featured) - Number(!!a.featured))
     .slice(0, 6);
   const crumbs = [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: s.title, href: `/services/${s.slug}/` }];
   return {
     path: `/services/${s.slug}/`,
-    title: `${s.title} for UK organisations`,
+    title: s.seoTitle || `${s.title} for UK organisations`,
     description: s.description,
     active: 'services',
     ogImage: `/img/og/${related[0]?.slug || 'default'}.jpg`,
@@ -296,9 +294,9 @@ export function serviceDetail(key, { site, projects, categories }) {
     <h1>${s.headline}</h1>
     <p class="lead">${s.intro}</p>
     <div class="actions">
-      <a class="btn btn-primary btn-lg" href="/contact/?service=${key}" data-track="cta_click" data-location="service-hero-${key}">Discuss your project</a>
-      ${waChat(site, { message: DRAFTS[key], where: `service-hero-${key}`, className: 'btn btn-whatsapp btn-lg' })}
-      <a class="btn btn-secondary btn-lg" href="/contact/?service=${key}&amp;type=quote">Request a quote</a>
+      <a class="btn btn-primary btn-lg" href="/contact/?service=${enquiry}" data-track="cta_click" data-location="service-hero-${place}">Discuss your project</a>
+      ${waChat(site, { message: DRAFTS[enquiry], where: `service-hero-${place}`, className: 'btn btn-whatsapp btn-lg' })}
+      <a class="btn btn-secondary btn-lg" href="/contact/?service=${enquiry}&amp;type=quote">Request a quote</a>
     </div>
   </div>
 </section>
@@ -310,8 +308,9 @@ export function serviceDetail(key, { site, projects, categories }) {
 </section>
 <section class="section">
   <div class="container">
-    <div class="section-head"><p class="eyebrow">What I can help with</p><h2>Typical projects</h2></div>
-    <div class="offer-grid">${s.offers.map(([t, d]) => html`<div class="offer"><h3>${t}</h3><p>${d}</p></div>`)}</div>
+    <div class="section-head"><p class="eyebrow">What I can help with</p><h2>${s.offersHeading || 'Typical projects'}</h2></div>
+    <div class="offer-grid">${s.offers.map(([t, d]) => html`<div class="offer"><h3>${t}</h3><p>${d}</p></div>`)}</div>${s.offersNote ? html`
+    <p class="note">${s.offersNote}</p>` : ''}
   </div>
 </section>
 <section class="section section-tint">
@@ -324,8 +323,8 @@ export function serviceDetail(key, { site, projects, categories }) {
 <section class="section">
   <div class="container">
     <div class="section-head section-head-row">
-      <div><p class="eyebrow">Examples</p><h2>Related work</h2><p class="section-intro">Real projects with their status shown: live, pilot or prototype.</p></div>
-      <a class="btn btn-secondary" href="/work/?service=${key}">See all related work</a>
+      <div><p class="eyebrow">Examples</p><h2>Related work</h2><p class="section-intro">${s.relatedIntro || 'Real projects with their status shown: live, pilot or prototype.'}</p></div>
+      <a class="btn btn-secondary" href="/work/?service=${enquiry}">See all related work</a>
     </div>
     <div class="card-grid">${related.map((p) => projectCard(p, categories))}</div>
   </div>
@@ -333,7 +332,7 @@ export function serviceDetail(key, { site, projects, categories }) {
 <section class="section section-tint">
   <div class="container">
     <div class="section-head"><p class="eyebrow">Process</p><h2>How it works</h2></div>
-    ${processList()}
+    ${processList(s.process)}
   </div>
 </section>
 <section class="section">
@@ -342,7 +341,7 @@ export function serviceDetail(key, { site, projects, categories }) {
     <div class="faq">${s.faq.map(([q, a]) => html`<details><summary>${q}</summary><p>${a}</p></details>`)}</div>
   </div>
 </section>
-<div class="container">${cta({ title: key === 'web' ? 'Ready to talk about your website?' : 'Have data you need to make sense of?', secondary: ['Request a quote', `/contact/?service=${key}&type=quote`], primary: ['Discuss your project', `/contact/?service=${key}`], whatsapp: waChat(site, { message: DRAFTS[key], where: `service-cta-${key}` }) })}</div>
+<div class="container">${cta({ title: s.ctaTitle || (key === 'web' ? 'Ready to talk about your website?' : 'Have data you need to make sense of?'), secondary: ['Request a quote', `/contact/?service=${enquiry}&type=quote`], primary: ['Discuss your project', `/contact/?service=${enquiry}`], whatsapp: waChat(site, { message: DRAFTS[enquiry], where: `service-cta-${place}` }) })}</div>
 `,
   };
 }
@@ -412,6 +411,7 @@ export function workIndex({ site, projects, categories }) {
     <p class="result-count" data-result-count aria-live="polite">Showing all ${projects.length} projects</p>
     <div class="card-grid" data-project-grid>${projects.map((p) => projectCard(p, categories, { headingLevel: 2 }))}</div>
     <p class="empty-state" data-empty hidden>No projects match those filters. <button type="button" class="link-button" data-clear>Clear filters</button></p>
+    <p class="note">Need similar work for your organisation? I offer <a href="/services/data-analysis/">data analysis and research</a>, <a href="/services/power-bi-dashboards/">Power BI dashboards</a>, <a href="/services/excel-dashboards/">Excel dashboards</a> and <a href="/services/web-development/">web applications and websites</a>.</p>
   </div>
 </section>
 <div class="container">${cta({ title: 'Want something similar?', text: 'If one of these is close to what you need, mention it in your message. It helps me understand the scope quickly.' })}</div>
@@ -427,7 +427,10 @@ const visitLabel = (p) =>
   ({ 'sign-in': 'Open sign-in page', 'invite-only': 'Open pilot sign-in', 'demo-login': 'Open demo (sign-in)' })[p.access] ||
   (p.status === 'archived' ? 'Visit archived site' : p.categories.includes('websites') ? 'Visit website' : 'Try it now');
 
+const DASHBOARD_TOOLS = { 'power-bi-dashboards': 'Power BI', 'excel-dashboards': 'Excel' };
+
 export function caseStudy(p, { site, projects, categories, checkedOn }) {
+  const tool = DASHBOARD_TOOLS[p.servicePage];
   const cats = projectLabels(p, categories);
   const demo = wantsDemo(p);
   const svc = p.service === 'data' ? 'data' : 'web';
@@ -446,8 +449,8 @@ export function caseStudy(p, { site, projects, categories, checkedOn }) {
   };
   return {
     path: `/work/${p.slug}/`,
-    title: `${p.title} | case study`,
-    description: p.summary,
+    title: p.seoTitle || `${p.title} | case study`,
+    description: p.seoDescription || p.summary,
     active: 'work',
     ogType: 'article',
     ogImage: p.image ? `/img/og/${p.slug}.jpg` : '/img/og/default.jpg',
@@ -525,7 +528,8 @@ ${p.methodologyImageAlt ? html`<section class="section section-tight">
   </div>
 </section>
 <div class="container"><p class="back-link"><a class="text-link" href="/work/">← All work</a></p></div>
-</article>
+</article>${tool ? html`
+<div class="container">${cta({ title: 'Want a dashboard like this?', text: `I can build one around your own data and the decisions you need to make. Read about ${tool} dashboards, or tell me what you have in mind.`, primary: ['Discuss your dashboard', `/contact/?service=data&amp;ref=${p.slug}`], secondary: [`About ${tool} dashboards`, `/services/${p.servicePage}/`] })}</div>` : ''}
 `,
   };
 }
@@ -555,7 +559,7 @@ export function about({ site, projects }) {
     <div class="prose">
       <p class="eyebrow">Founder</p>
       <h2>${esc(site.founder.name)}</h2>
-      <p>Daramola is a data analyst and researcher who also designs and builds software. Published work covers development economics, tax administration and digital governance, including peer-reviewed articles and responses to UK consultations by the ICO and HMRC. See <a href="/insights/">Insights</a>.</p>
+      <p>Daramola is a data analyst and researcher who also designs and builds software. Published work covers development economics, tax administration and digital governance, including peer-reviewed articles and responses to UK consultations by the ICO and HMRC. See <a href="/insights/">Insights</a>. Daramola has also written three <a href="/books/">books</a>, on AI for analysts, business intelligence and Power BI.</p>
       <p>Alongside that work, Daramola has designed, built and deployed the web applications in the <a href="/work/">portfolio</a>, ${live} of them publicly live, covering care quality, UK finance, analytics, automotive repair and community heritage.</p>
       <div class="actions">
         <a class="btn btn-secondary" href="${site.founder.portfolio}" rel="me noopener">Founder portfolio ${icon.external}</a>
@@ -670,7 +674,7 @@ export function insightArticle(a, { site, projects }) {
 </section>
 <section class="section section-tight">
   <div class="container narrow prose">
-    ${a.body.map((b) => (b.h2 ? html`<h2>${esc(b.h2)}</h2>` : b.ul ? html`<ul>${b.ul.map((li) => html`<li>${esc(li)}</li>`)}</ul>` : html`<p>${esc(b.p)}</p>`))}
+    ${a.body.map((b) => (b.h2 ? html`<h2>${esc(b.h2)}</h2>` : b.html ? html`<p>${b.html}</p>` : b.ul ? html`<ul>${b.ul.map((li) => html`<li>${esc(li)}</li>`)}</ul>` : html`<p>${esc(b.p)}</p>`))}
     ${proj ? html`<aside class="aside-card"><p class="kicker">Related project</p><p><a href="/work/${proj.slug}/">${esc(proj.title)}</a>: ${esc(proj.summary)}</p></aside>` : ''}
     <p class="back-link"><a class="text-link" href="/insights/">← All insights</a></p>
   </div>
@@ -882,63 +886,4 @@ export function notFound() {
 
 export function formatDate(iso) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-}
-
-// Book information and free companion learning resources.
-export function books({ site }) {
-  const hub = 'https://learn.jomovate.com/power-bi-book/';
-  return {
-    path: '/books/', active: 'books',
-    title: 'Books and learning resources',
-    description: 'Explore the business intelligence and Power BI books by Daramola Joseph Omoyele, including a 556-page professional guide and free Power BI companion resources.',
-    jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'Book', name: 'Business Intelligence: From Trusted Data to Strategic Decisions', alternativeHeadline: 'A Professional Guide to Performance Analytics, Reporting, Governance and Decision-Making', author: { '@type': 'Person', name: site.founder.name }, inLanguage: 'en', datePublished: '2026-12-21', isbn: '979-8155225959', numberOfPages: 556, bookFormat: 'https://schema.org/Paperback', image: site.url + '/img/business-intelligence-cover.jpg', url: site.url + '/books/#business-intelligence', sameAs: 'https://omoyelejd.co.uk/business-intelligence-trusted-data-strategic-decisions' },
-      { '@context': 'https://schema.org', '@type': 'Book', name: 'Power BI for Business Intelligence and Data Analytics', author: { '@type': 'Person', name: site.founder.name }, inLanguage: 'en', url: site.url + '/books/#power-bi' }
-    ],
-    body: html`
-<section class="hero book-hero" id="business-intelligence"><div class="container book-highlight">
-  <img class="book-cover" src="/img/business-intelligence-cover.jpg" width="703" height="1000" alt="Cover of Business Intelligence: From Trusted Data to Strategic Decisions">
-  <div>
-    <p class="eyebrow">Latest publication · Jomovate Learning</p>
-    <h1>Business Intelligence: From Trusted Data to Strategic Decisions</h1>
-    <p class="lead">A Professional Guide to Performance Analytics, Reporting, Governance and Decision-Making</p>
-    <p>By <strong>${esc(site.founder.name)}</strong> · 21 December 2026 · 556 pages · ISBN 979-8155225959</p>
-    <p>A 556-page professional guide that connects analytical tools with organisational decisions. Across 39 chapters, worked examples, original diagrams and realistic case studies cover reliable data models, data quality, dashboards, KPIs, reporting, governance, forecasting, resource management and performance evaluation. The guide applies Power BI, SQL, Excel, DAX and Power Query and shows how to communicate insights to operational and strategic audiences.</p>
-    <div class="actions"><a class="btn btn-primary" href="https://www.amazon.co.uk/dp/B0HX4MSWHD" target="_blank" rel="noopener">Buy on Amazon UK</a><a class="btn btn-secondary" href="https://omoyelejd.co.uk/business-intelligence-trusted-data-strategic-decisions">Publication details and citation</a><a class="btn btn-secondary" href="https://www.amazon.com/author/daramola_omoyele" target="_blank" rel="noopener noreferrer">View all books on Amazon</a></div>
-  </div>
-</div></section>
-<section class="section section-tint" id="power-bi"><div class="container narrow">
-  <p class="eyebrow">Jomovate Learning Edition</p>
-  <h2>Power BI for Business Intelligence and Data Analytics</h2>
-  <p class="lead">From raw data to professional dashboards. Learn the analytical workflow through practical exercises, clear business questions and projects you can explain.</p>
-  <p>By <strong>${esc(site.founder.name)}</strong></p>
-  <div class="actions"><a class="btn btn-primary" href="#publication">See Amazon UK editions</a><a class="btn btn-secondary" href="${hub}">Free companion resources</a></div>
-</div></section>
-<section class="section section-tint"><div class="container">
-  <p class="eyebrow">Learn · Build · Explain</p><h2>Follow the complete analytical workflow.</h2>
-  <div class="service-grid">
-    <article class="service-card"><h3>Prepare and model</h3><p>Define KPIs, clean messy data with Power Query, create relationships and build a reliable data model.</p></article>
-    <article class="service-card"><h3>Analyse and report</h3><p>Build DAX measures, sales dashboards, survey analysis and financial and operational reports.</p></article>
-    <article class="service-card"><h3>Communicate and progress</h3><p>Explain findings, document limitations and develop portfolio projects for professional conversations.</p></article>
-  </div>
-</div></section>
-<section class="section"><div class="container narrow">
-  <h2>Practice with original companion resources.</h2>
-  <p>The book contains nine chapters. Northstar Retail, Riverton College and Cedarbridge provide independent case studies. Brightway Home provides a continuing workshop across the learning journey.</p>
-  <p>The Learning Hub offers nine download packs, including synthetic practice datasets, answer keys and optional communication and portfolio toolkits. The companion resources are free to access.</p>
-  <a class="btn btn-primary" href="${hub}">Browse datasets and chapter downloads</a>
-</div></section>
-<section class="section section-tint" id="publication" aria-labelledby="publication-title"><div class="container narrow">
-  <h2 id="publication-title">Available on Amazon UK</h2>
-  <p>Choose the Kindle edition or the 442-page paperback. See Amazon for current pricing and delivery options.</p>
-  <div class="actions"><a class="btn btn-primary" href="https://www.amazon.co.uk/dp/B0HRCGMWMF">Paperback on Amazon UK</a><a class="btn btn-secondary" href="https://www.amazon.co.uk/dp/B0HRCSL4DX">Kindle on Amazon UK</a></div>
-</div></section>
-<section class="section"><div class="container narrow"><h2>Reader questions</h2>
-  <h3>Who is this book for?</h3><p>Learners and analysts who want to connect Power BI techniques to business questions, research and performance reporting.</p>
-  <h3>What software do I need?</h3><p>Use Power BI Desktop on Windows for the exercises. Some optional publishing exercises require the Power BI service and suitable permissions.</p>
-  <h3>Do the free resources include the full book?</h3><p>No. The Learning Hub provides companion datasets and toolkits for practising alongside the book.</p>
-  <h3>How do I get help or report a correction?</h3><p>Email <a href="mailto:${esc(site.email)}?subject=Power%20BI%20book%20support">${esc(site.email)}</a> and include the chapter, exercise and a description of the issue.</p>
-  <p class="hero-note">Independent educational publication. Not endorsed by Microsoft.</p>
-</div></section>`,
-  };
 }
