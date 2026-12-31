@@ -6,7 +6,8 @@ import { readFileSync, existsSync, readdirSync, statSync, mkdtempSync } from 'no
 import { join, resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { validateProjects, LEGACY_REDIRECTS, REMOVED_PROJECT_REDIRECTS } from '../scripts/build.mjs';
+import { validateBooks, validIsbn } from '../src/books.mjs';
+import { validateProjects, LEGACY_REDIRECTS, REMOVED_PROJECT_REDIRECTS, COMMON_REDIRECTS } from '../scripts/build.mjs';
 import { projectGroup } from '../src/layout.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,7 +20,7 @@ let htmlFiles = [];
 const read = (rel) => readFileSync(join(out, rel), 'utf8');
 
 before(() => {
-  execFileSync(process.execPath, [join(root, 'scripts/build.mjs'), '--out', out, '--no-local-env'], { stdio: 'pipe', env: { ...process.env, WHATSAPP_NUMBER: '', WHATSAPP_CHANNEL_URL: '' } });
+  execFileSync(process.execPath, [join(root, 'scripts/build.mjs'), '--out', out, '--no-local-env', '--manifest', join(out, 'manifest.json')], { stdio: 'pipe', env: { ...process.env, WHATSAPP_NUMBER: '', WHATSAPP_CHANNEL_URL: '' } });
   htmlFiles = walk(out).filter((f) => f.endsWith('.html'));
 });
 
@@ -356,16 +357,94 @@ test('visible body text and form messages contain no em dashes', () => {
   assert.ok(!js.some((l) => /['"`][^'"`]*—/.test(l)), 'em dash in a contact form message');
 });
 
-test('latest book is promoted and prior Power BI editions remain available', () => {
-  for (const route of ['index.html', 'books/index.html']) {
-    const source = read(route);
-    assert.ok(source.includes('B0HX4MSWHD'), route);
-    assert.ok(source.includes('/img/business-intelligence-cover.jpg'), route);
-    assert.ok(source.includes('556 pages'), route);
+const books = JSON.parse(readFileSync(join(root, 'content/books.json'), 'utf8')).books;
+const toolServices = JSON.parse(readFileSync(join(root, 'content/tool-services.json'), 'utf8')).services;
+const jsonLd = (source) => [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).flat();
+
+test('latest book is promoted and all three analytics books are on the homepage', () => {
+  const source = read('index.html');
+  assert.ok(source.includes('/img/ai-for-analysts-cover.jpg'));
+  assert.ok(source.includes('B0HXRSFTMS'));
+  for (const b of books.filter((x) => x.group === 'analytics')) assert.ok(source.includes(`href="/books/${b.slug}/"`), b.slug);
+});
+
+test('every book has its own page, is listed on /books/ and links to its Amazon editions', () => {
+  const hub = read('books/index.html');
+  for (const b of books) {
+    const source = read(`books/${b.slug}/index.html`);
+    assert.ok(hub.includes(`href="/books/${b.slug}/"`), `${b.slug} missing from /books/`);
+    assert.ok(source.includes(`/img/${b.cover.file}`), b.slug);
+    for (const e of b.editions) assert.ok(hub.includes(e.url), `${b.slug} ${e.format} missing from /books/`);
+    for (const e of b.editions) {
+      assert.ok(source.includes(e.url), `${b.slug} ${e.format}`);
+      if (e.isbn) assert.ok(source.includes(e.isbn), `${b.slug} ${e.isbn}`);
+    }
+    const ld = jsonLd(source).find((x) => x['@type'] === 'Book');
+    assert.equal(ld.name, b.fullTitle);
+    assert.equal(ld.workExample.length, b.editions.length);
+    assert.ok(!ld.offers && !ld.aggregateRating && !ld.review, `${b.slug} must not publish prices or ratings`);
   }
-  const books = read('books/index.html');
-  assert.ok(books.includes('979-8155225959'));
-  assert.ok(books.includes('B0HRCGMWMF'));
-  assert.ok(books.includes('B0HRCSL4DX'));
-  assert.ok(books.includes('https://omoyelejd.co.uk/business-intelligence-trusted-data-strategic-decisions'));
+  assert.ok(hub.includes('https://omoyelejd.co.uk/business-intelligence-trusted-data-strategic-decisions'));
+});
+
+test('book data is checked before publishing', () => {
+  assert.deepEqual(validateBooks({ books }), []);
+  assert.ok(validIsbn('979-8155225959'));
+  assert.ok(!validIsbn('979-8155225958'), 'wrong check digit must be rejected');
+  const bad = structuredClone(books[0]);
+  bad.editions[0].url = 'https://example.com/book';
+  assert.ok(validateBooks({ books: [bad] }).some((e) => /Amazon UK/.test(e)));
+});
+
+test('dashboard service pages are linked, described and send enquiries to the data service', () => {
+  for (const s of Object.values(toolServices)) {
+    const href = `href="/services/${s.slug}/"`;
+    const source = read(`services/${s.slug}/index.html`);
+    for (const page of ['index.html', 'services/index.html', 'services/data-analysis/index.html', 'work/index.html']) assert.ok(read(page).includes(href), `${s.slug} not linked from ${page}`);
+    assert.ok(source.includes('/contact/?service=data'));
+    for (const slug of s.related) assert.ok(source.includes(`/work/${slug}/`), `${s.slug}: ${slug}`);
+    assert.deepEqual(jsonLd(source).map((x) => x['@type']).sort(), ['BreadcrumbList', 'FAQPage', 'Service']);
+  }
+  for (const p of published.filter((x) => x.servicePage)) {
+    const source = read(`work/${p.slug}/index.html`);
+    assert.ok(source.includes(`href="/services/${p.servicePage}/"`), p.slug);
+    assert.ok(source.includes(`/contact/?service=data&amp;ref=${p.slug}`), p.slug);
+  }
+});
+
+test('page titles and descriptions are unique', () => {
+  for (const pattern of [/<title>([^<]*)<\/title>/, /<meta name="description" content="([^"]*)"/]) {
+    const seen = new Map();
+    for (const f of walk(out).filter((x) => x.endsWith('index.html'))) {
+      const value = readFileSync(f, 'utf8').match(pattern)?.[1];
+      assert.ok(!seen.has(value), `"${value}" used by ${f} and ${seen.get(value)}`);
+      seen.set(value, f);
+    }
+  }
+});
+
+test('main pages name the services people search for, and social profiles are connected', () => {
+  const titles = { 'index.html': /Power BI.*Excel Dashboards/, 'services/index.html': /Dashboard.*Data Analysis.*Web App/, 'work/index.html': /Dashboard.*Web App/, 'services/data-analysis/index.html': /Data Analysis Services/, 'services/web-development/index.html': /Web App.*Website Development/ };
+  for (const [page, pattern] of Object.entries(titles)) assert.match(read(page).match(/<title>([^<]*)/)[1], pattern);
+  const ld = jsonLd(read('index.html')).concat(jsonLd(read('about/index.html')));
+  assert.ok(ld.some((x) => x.sameAs?.some((u) => u.includes('linkedin.com/in/'))));
+  assert.ok(ld.some((x) => x.sameAs?.some((u) => u.includes('youtube.com/@Jomovate'))));
+});
+
+test('commonly typed addresses redirect to the real pages', () => {
+  const redirects = read('_redirects');
+  for (const [from, to] of COMMON_REDIRECTS) {
+    assert.match(redirects, new RegExp(`^${from}\\s+${to}\\s+301`, 'm'));
+    assert.ok(existsSync(join(out, to, 'index.html')), to);
+  }
+});
+
+test('sitemap dates are up to date (run `npm run lastmod` after editing content)', () => {
+  const lastmod = JSON.parse(readFileSync(join(root, 'content/lastmod.json'), 'utf8')).pages;
+  const manifest = JSON.parse(readFileSync(join(out, 'manifest.json'), 'utf8'));
+  assert.deepEqual(Object.keys(lastmod).sort(), Object.keys(manifest).sort());
+  for (const [path, hash] of Object.entries(manifest)) {
+    assert.equal(lastmod[path].hash, hash, `${path} changed: run npm run lastmod`);
+    assert.ok(read('sitemap.xml').includes(`<loc>https://jomovate.com${path}</loc><lastmod>${lastmod[path].date}</lastmod>`), path);
+  }
 });

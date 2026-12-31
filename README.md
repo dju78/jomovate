@@ -21,10 +21,14 @@ The content, brand tokens (`src/css/organic.css`, the Organic design system) and
 content/
   projects.json      ← every portfolio entry (single source of truth)
   insights.json      ← articles and publications
+  books.json         ← every published book (one page each, plus /books/)
+  tool-services.json ← Power BI and Excel dashboard service pages
+  lastmod.json       ← sitemap dates, written by `npm run lastmod`
   site.json          ← name, contact email, founder links
 src/
   layout.mjs         ← page shell, header, footer, shared components
   pages.mjs          ← one function per page type
+  books.mjs          ← books hub, book pages and homepage feature
   css/organic.css    ← Organic design-system tokens (unchanged)
   css/site.css       ← layout and components
   js/                ← small browser scripts: nav, work filters, enquiry form
@@ -42,7 +46,8 @@ drafts/              ← gitignored: unpublished client case studies
 ```bash
 npm run build          # builds into _site/
 npm run serve          # http://localhost:8123 (form POSTs simulated as success)
-npm test               # 42 checks: links, metadata, form, WhatsApp, attribution, data rules
+npm test               # links, metadata, form, WhatsApp, attribution, books, data rules
+npm run lastmod        # updates sitemap dates for pages whose content changed
 npm run check-links    # external link status report
 npm run build:drafts   # include drafts/ (noindex) for local review
 ```
@@ -56,6 +61,14 @@ Set `FORMS=fail` before `npm run serve` to see how the contact page behaves when
 3. `npm test`. The build refuses: private or non-exact GitHub links in `publicSource`, unknown statuses, missing screenshots, and `type: "client"` entries without `clientApproved: true`.
 
 The card, filters, case-study page, sitemap entry and social preview are generated automatically. Set `"featured": true` for the homepage (keep it to six).
+
+## Adding or updating a book
+
+1. Add an object to `content/books.json` (copy an existing one). `group` is `analytics` or `policy`; the first analytics book is the one featured on the homepage. Give ISBNs, page counts and dates only when confirmed.
+2. Save the real published cover in `static/img/`.
+3. Run `npm run lastmod`, then `npm test`. The build refuses wrong ISBN check digits, missing covers and links that are not Amazon UK product pages.
+
+Run `npm run lastmod` after any content change, so the sitemap tells search engines which pages are new.
 
 ## Contact form
 

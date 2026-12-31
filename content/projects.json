@@ -15,6 +15,9 @@
   "projects": [
   {
     "slug": "brightway-sales-dashboard",
+    "seoTitle": "Retail Sales Dashboard in Excel: Brightway Case Study",
+    "seoDescription": "How an Excel dashboard brings six months of fictional retail sales together, with slicers for store, channel, month and category. A portfolio concept.",
+    "servicePage": "excel-dashboards",
     "title": "Brightway Sales Performance Dashboard",
     "published": true,
     "featured": false,
@@ -47,11 +50,14 @@
     "liveCheck": "Portfolio case study",
     "repos": [],
     "image": true,
-    "imageAlt": "Brightway Excel dashboard with seven sales KPIs, four slicers and six charts.",
+    "imageAlt": "Brightway sales dashboard in Excel with seven KPI cards, slicers for category, month, store and channel, and six charts covering monthly, weekday, channel, store, category and product sales.",
     "caption": "April to September 2025 sales dashboard using fictional Brightway retail data."
   },
   {
     "slug": "business-performance-dashboard",
+    "seoTitle": "Business Performance Dashboard in Excel: Case Study",
+    "seoDescription": "An executive dashboard in Excel comparing revenue, profit, orders, customers and margin, with year and region filters. A portfolio concept.",
+    "servicePage": "excel-dashboards",
     "title": "Business Performance Dashboard",
     "published": true,
     "featured": false,
@@ -84,11 +90,14 @@
     "liveCheck": "Portfolio case study",
     "repos": [],
     "image": true,
-    "imageAlt": "Executive dashboard excerpt showing performance KPIs, filters and revenue and profit charts.",
+    "imageAlt": "Executive performance dashboard in Excel with cards for revenue, profit, orders, customers and margin, year and region filters, and charts of monthly trends, categories, regions, top products and order status.",
     "caption": "Executive overview excerpt showing the KPI cards, regional filters and trend charts."
   },
   {
     "slug": "regional-mail-delivery-dashboard",
+    "seoTitle": "Delivery Performance Dashboard in Power BI: Case Study",
+    "seoDescription": "A Power BI dashboard comparing mail volumes, on-time delivery, cost and staffing by region to help decide where support should go. A portfolio concept.",
+    "servicePage": "power-bi-dashboards",
     "title": "Regional Mail Delivery Performance",
     "published": true,
     "featured": false,
@@ -122,13 +131,16 @@
     "liveCheck": "Portfolio case study",
     "repos": [],
     "image": true,
-    "imageAlt": "Power BI executive overview with delivery KPIs, monthly trends and comparisons across six zones.",
+    "imageAlt": "Mail delivery performance dashboard in Power BI with cards for items due, on-time rate, late items and cost per item, monthly trend charts, and late items and on-time rates compared across six zones.",
     "caption": "Executive overview for Q4 2018 across all six zones. The monthly trend charts cover 2016 to 2018.",
     "methodologyImageAlt": "Power BI methodology page with data provenance, refresh-time quality checks and a correction log.",
     "methodologyCaption": "Methodology and data quality page showing the source extracts, validation checks and documented corrections."
   },
   {
     "slug": "donation-trends-dashboard",
+    "seoTitle": "Donation Trends Dashboard in Power BI: Case Study",
+    "seoDescription": "A Power BI report showing monthly donations and the same months compared across 2024 and 2025, for fundraising and finance teams. A portfolio concept.",
+    "servicePage": "power-bi-dashboards",
     "title": "Donation Trends Dashboard",
     "published": true,
     "featured": false,
@@ -160,11 +172,14 @@
     "liveCheck": "Portfolio case study",
     "repos": [],
     "image": true,
-    "imageAlt": "Power BI line and bar charts showing monthly donation totals and comparing 2024 with 2025.",
+    "imageAlt": "Donations dashboard in Power BI with a line chart and a bar chart of monthly totals for 2024 and 2025, and a side-by-side comparison of the same months in each year.",
     "caption": "Monthly donation trends and year-over-year comparisons."
   },
   {
     "slug": "pizza-sales-dashboard",
+    "seoTitle": "Pizza Sales Dashboard in Power BI: Case Study",
+    "seoDescription": "A Power BI sales report that ranks pizzas by revenue, quantity and number of orders, and shows daily and monthly order patterns. A portfolio concept.",
+    "servicePage": "power-bi-dashboards",
     "title": "Pizza Sales Dashboard",
     "published": true,
     "featured": false,
@@ -196,7 +211,7 @@
     "liveCheck": "Portfolio case study",
     "repos": [],
     "image": true,
-    "imageAlt": "Power BI bar charts comparing best- and worst-selling pizzas by revenue, quantity and orders.",
+    "imageAlt": "Pizza sales dashboard in Power BI with bar charts ranking the five best and five worst sellers by revenue, quantity sold and number of orders.",
     "caption": "Product ranking charts from the best and worst sellers page."
   },
     {
