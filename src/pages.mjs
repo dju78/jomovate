@@ -32,6 +32,7 @@ const orgLd = (site) => ({
   logo: `${site.url}/img/brand/jomovate-logo.png`,
   email: site.email,
   areaServed: 'GB',
+  sameAs: [site.youtube],
   founder: { '@id': `${site.url}/#founder` },
 });
 
@@ -43,7 +44,7 @@ const personLd = (site) => ({
   jobTitle: 'Founder, Jomovate Digital Labs',
   url: `${site.url}/about/`,
   image: `${site.url}/img/founder.webp`,
-  sameAs: [site.founder.portfolio, site.founder.research, site.founder.github, site.founder.orcid],
+  sameAs: [site.founder.portfolio, site.founder.research, site.founder.linkedin, site.founder.github, site.founder.orcid],
 });
 
 export const crumbLd = (site, items) => ({
@@ -147,6 +148,7 @@ const SERVICES = {
   web: {
     slug: 'web-development',
     title: 'Application and website development',
+    seoTitle: 'Web App and Website Development for Small Businesses',
     short: 'Applications and websites',
     headline: 'Web applications, automation and websites that save time',
     audience: ['Small businesses that need a professional website or online booking', 'Charities and community groups that want a site volunteers can keep up to date', 'Teams replacing spreadsheets, paper forms or email chains with a simple web tool'],
@@ -193,6 +195,7 @@ const SERVICES = {
       ['Reporting automation', 'Recurring reports produced automatically from your data, so the numbers are consistent every month.'],
     ],
     overviewNote: 'Looking for a particular tool? See <a href="/services/power-bi-dashboards/">Power BI dashboards for small businesses</a> or <a href="/services/excel-dashboards/">Excel dashboards and reporting automation</a>. If you would rather learn to do it yourself, see my <a href="/books/">books on analytics and Power BI</a>.',
+    seoTitle: 'Data Analysis Services for Small Businesses UK',
     offersNote: 'Prefer to develop these skills in your own team? I have written <a href="/books/">three books on AI for analysts, business intelligence and Power BI</a>.',
     deliverables: ['A short data-quality summary', 'Analysis with methods and assumptions stated', 'Charts that follow accessibility good practice', 'A written summary for non-specialists', 'Reusable code, queries or workbook', 'A walkthrough session on request'],
     tools: ['SQL', 'R', 'Python (pandas, statsmodels)', 'Excel', 'Power BI', 'Tableau', 'Streamlit'],
@@ -205,8 +208,8 @@ export function servicesIndex({ site, projects, categories }) {
   const dataWork = projects.filter((p) => p.service !== 'web' && p.categories.includes('analytics') && p.access !== 'unavailable').slice(0, 3);
   return {
     path: '/services/',
-    title: 'Services',
-    description: 'Data analysis, dashboards and research, and application and website development, for UK organisations. Clear scope, written quotes and direct contact with the founder.',
+    title: 'Dashboard, Data Analysis and Web App Services UK',
+    description: 'Power BI and Excel dashboards, data analysis, web applications and websites for UK small businesses and organisations. Clear scope and written quotes.',
     active: 'services',
     jsonLd: [crumbLd(site, [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }])],
     body: html`
@@ -352,8 +355,8 @@ export function workIndex({ site, projects, categories }) {
   const crumbs = [{ label: 'Home', href: '/' }, { label: 'Work', href: '/work/' }];
   return {
     path: '/work/',
-    title: 'Work and products',
-    description: `${projects.length} data tools, applications and websites by Jomovate Digital Labs — searchable by sector and status, with honest live, pilot and prototype labels.`,
+    title: 'Dashboard and Web App Portfolio',
+    description: `See ${projects.length} projects by Jomovate Digital Labs: Power BI and Excel dashboards, data tools, web applications and websites, each with its status shown.`,
     active: 'work',
     scripts: ['/js/work-filter.js'],
     jsonLd: [
@@ -564,6 +567,8 @@ export function about({ site, projects }) {
       <div class="actions">
         <a class="btn btn-secondary" href="${site.founder.portfolio}" rel="me noopener">Founder portfolio ${icon.external}</a>
         <a class="btn btn-secondary" href="${site.founder.research}" rel="me noopener">Research and publications ${icon.external}</a>
+        <a class="btn btn-secondary" href="${site.founder.linkedin}" rel="me noopener">LinkedIn ${icon.external}</a>
+        <a class="btn btn-secondary" href="${site.youtube}" rel="me noopener">YouTube tips ${icon.external}</a>
       </div>
     </div>
   </div>
@@ -600,8 +605,8 @@ export function about({ site, projects }) {
 export function insightsIndex({ site, insights }) {
   return {
     path: '/insights/',
-    title: 'Insights',
-    description: 'Practical notes from Jomovate projects on data quality, fair metrics and building useful tools, plus the founder’s published research and policy submissions.',
+    title: 'Power BI, Excel and Data Analysis Guides',
+    description: 'Practical guides to Power BI, Excel, AI and data quality from Jomovate projects, plus the founder’s published research and policy submissions.',
     active: 'insights',
     jsonLd: [crumbLd(site, [{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }])],
     body: html`

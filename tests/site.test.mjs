@@ -423,6 +423,14 @@ test('page titles and descriptions are unique', () => {
   }
 });
 
+test('main pages name the services people search for, and social profiles are connected', () => {
+  const titles = { 'index.html': /Power BI.*Excel Dashboards/, 'services/index.html': /Dashboard.*Data Analysis.*Web App/, 'work/index.html': /Dashboard.*Web App/, 'services/data-analysis/index.html': /Data Analysis Services/, 'services/web-development/index.html': /Web App.*Website Development/ };
+  for (const [page, pattern] of Object.entries(titles)) assert.match(read(page).match(/<title>([^<]*)/)[1], pattern);
+  const ld = jsonLd(read('index.html')).concat(jsonLd(read('about/index.html')));
+  assert.ok(ld.some((x) => x.sameAs?.some((u) => u.includes('linkedin.com/in/'))));
+  assert.ok(ld.some((x) => x.sameAs?.some((u) => u.includes('youtube.com/@Jomovate'))));
+});
+
 test('commonly typed addresses redirect to the real pages', () => {
   const redirects = read('_redirects');
   for (const [from, to] of COMMON_REDIRECTS) {

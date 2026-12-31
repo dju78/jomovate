@@ -39,15 +39,15 @@
     },
     "/services/": {
       "date": "2026-12-31",
-      "hash": "2c70b1e7e3"
+      "hash": "ff5e104343"
     },
     "/services/web-development/": {
-      "date": "2026-12-30",
-      "hash": "b2efab6b17"
+      "date": "2026-12-31",
+      "hash": "4888f8420a"
     },
     "/services/data-analysis/": {
       "date": "2026-12-31",
-      "hash": "f5514990ae"
+      "hash": "b890277d0d"
     },
     "/services/power-bi-dashboards/": {
       "date": "2026-12-31",
@@ -59,7 +59,7 @@
     },
     "/work/": {
       "date": "2026-12-31",
-      "hash": "f3d631b40d"
+      "hash": "2d428f9e58"
     },
     "/work/brightway-sales-dashboard/": {
       "date": "2026-12-31",
@@ -151,11 +151,11 @@
     },
     "/about/": {
       "date": "2026-12-31",
-      "hash": "ab44d5f8f2"
+      "hash": "d1be9d022e"
     },
     "/insights/": {
       "date": "2026-12-31",
-      "hash": "254aecf25b"
+      "hash": "ffe84cccab"
     },
     "/insights/check-ai-generated-analysis/": {
       "date": "2026-12-31",
