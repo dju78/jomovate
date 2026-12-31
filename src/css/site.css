@@ -332,6 +332,7 @@ form[aria-busy="true"] [data-submit] { cursor: progress; opacity: .85; }
 .book-highlight { display: grid; grid-template-columns: minmax(160px, 240px) minmax(0, 1fr); gap: clamp(24px, 5vw, 56px); align-items: center; }
 .book-cover { width: 100%; max-width: 240px; height: auto; border-radius: 8px; box-shadow: var(--shadow-md); }
 .book-others { margin-top: clamp(32px, 5vw, 56px); }
+.book-card .book-cover { max-width: 140px; margin-bottom: 20px; }
 @media (max-width: 680px) {
   .book-highlight { grid-template-columns: 1fr; }
   .book-cover { max-width: 180px; }

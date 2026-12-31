@@ -374,6 +374,7 @@ test('every book has its own page, is listed on /books/ and links to its Amazon 
     const source = read(`books/${b.slug}/index.html`);
     assert.ok(hub.includes(`href="/books/${b.slug}/"`), `${b.slug} missing from /books/`);
     assert.ok(source.includes(`/img/${b.cover.file}`), b.slug);
+    for (const e of b.editions) assert.ok(hub.includes(e.url), `${b.slug} ${e.format} missing from /books/`);
     for (const e of b.editions) {
       assert.ok(source.includes(e.url), `${b.slug} ${e.format}`);
       if (e.isbn) assert.ok(source.includes(e.isbn), `${b.slug} ${e.isbn}`);

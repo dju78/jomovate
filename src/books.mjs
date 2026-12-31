@@ -23,6 +23,9 @@ const recordLink = (b) => (b.recordUrl ? html`<a class="btn btn-secondary" href=
 
 const bookCard = (b) => html`<article class="service-card"><h3 class="h3"><a href="${bookPath(b)}">${esc(b.fullTitle)}</a></h3><p>${esc(b.cardSummary)}</p></article>`;
 
+// Card with the cover and a direct button for every Amazon edition, used on /books/.
+const bookCardWithEditions = (b) => html`<article class="service-card book-card">${cover(b, { lazy: true })}<h3 class="h3"><a href="${bookPath(b)}">${esc(b.fullTitle)}</a></h3><p>${esc(b.cardSummary)}</p><div class="actions">${b.editions.map((e) => amazonLink(e, 'btn-secondary', b.shortTitle))}</div></article>`;
+
 function bookLd(b, site) {
   return {
     '@context': 'https://schema.org',
@@ -148,7 +151,7 @@ ${analytics.map((b, i) => {
       <h2 id="tax-and-policy-title">Tax, compliance and public policy books</h2>
       <p class="section-intro">Other independently published books by ${esc(site.founder.name)}, on tax compliance in the UK and Nigeria and on institutions and accountability.</p>
     </div>
-    <div class="grid-2">${policy.map(bookCard)}</div>
+    <div class="grid-2">${policy.map(bookCardWithEditions)}</div>
     <p class="note">The tax books are general information, not advice for a specific situation.</p>
   </div>
 </section>`,
