@@ -44,7 +44,7 @@ const personLd = (site) => ({
   jobTitle: 'Founder, Jomovate Digital Labs',
   url: `${site.url}/about/`,
   image: `${site.url}/img/founder.webp`,
-  sameAs: [site.founder.portfolio, site.founder.research, site.founder.linkedin, site.founder.github, site.founder.orcid],
+  sameAs: [site.founder.portfolio, site.founder.research, site.founder.linkedin, site.founder.github, site.founder.orcid, site.founder.scholar, site.founder.researchgate],
 });
 
 export const crumbLd = (site, items) => ({
@@ -631,7 +631,7 @@ export function insightsIndex({ site, insights }) {
 <section class="section">
   <div class="container">
     <h2>Research and policy contributions</h2>
-    <p class="section-intro">Selected publications by ${esc(site.founder.name)}. The full list is on the <a href="${site.founder.research}" rel="noopener">research site</a>.</p>
+    <p class="section-intro">Selected publications by ${esc(site.founder.name)}. The full list is on the <a href="${site.founder.research}" rel="noopener">research site</a>. Research profiles: <a href="${site.founder.scholar}" rel="me noopener">Google Scholar</a>, <a href="${site.founder.orcid}" rel="me noopener">ORCID</a> and <a href="${site.founder.researchgate}" rel="me noopener">ResearchGate</a>.</p>
     <ul class="pub-list">${insights.publications.map((p) => html`<li>
       <p class="kicker">${esc(p.kind)}</p>
       <a href="${esc(p.url)}" rel="noopener">${esc(p.title)} ${icon.external}</a>
