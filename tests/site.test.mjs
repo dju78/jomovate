@@ -312,12 +312,13 @@ test('portfolio lists data and research first, then applications, then websites'
   }
 });
 
-test('homepage sections run hero, services, featured projects, how we work, about, contact', () => {
+test('homepage sections run hero, services, featured projects, how we work, about, books, contact', () => {
   const home = read('index.html');
-  const ids = ['hero-title', 'services-title', 'work-title', 'process-title', 'about-title', 'cta-title'].map((id) => home.indexOf(`id="${id}"`));
+  const ids = ['hero-title', 'services-title', 'work-title', 'process-title', 'about-title', 'home-books-title', 'cta-title'].map((id) => home.indexOf(`id="${id}"`));
   assert.ok(ids.every((i) => i > 0), 'a homepage section is missing');
   assert.deepEqual(ids, [...ids].sort((a, b) => a - b));
-  const services = [...home.matchAll(/class="service-card">\s*<h3><a href="[^"]+">([^<]+)</g)].map((m) => m[1]);
+  const servicesSection = home.slice(home.indexOf('id="services-title"'), home.indexOf('id="work-title"'));
+  const services = [...servicesSection.matchAll(/class="service-card">\s*<h3><a href="[^"]+">([^<]+)</g)].map((m) => m[1]);
   assert.equal(services[0], 'Data Analytics &amp; Insights');
   assert.equal(services.at(-1), 'Professional Websites');
 });
@@ -361,10 +362,8 @@ const books = JSON.parse(readFileSync(join(root, 'content/books.json'), 'utf8'))
 const toolServices = JSON.parse(readFileSync(join(root, 'content/tool-services.json'), 'utf8')).services;
 const jsonLd = (source) => [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).flat();
 
-test('latest book is promoted and all three analytics books are on the homepage', () => {
+test('all three analytics books are linked from the homepage', () => {
   const source = read('index.html');
-  assert.ok(source.includes('/img/ai-for-analysts-cover.jpg'));
-  assert.ok(source.includes('B0HXRSFTMS'));
   for (const b of books.filter((x) => x.group === 'analytics')) assert.ok(source.includes(`href="/books/${b.slug}/"`), b.slug);
 });
 

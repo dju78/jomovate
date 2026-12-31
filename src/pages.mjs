@@ -1,7 +1,7 @@
 // Page builders. Each returns { path, title, description, body, ... } for `page()` in layout.mjs.
 import { esc, html, icon, projectLabels, statusBadge, picture, placeholder, projectCard, cta, breadcrumbs, STATUS_LABELS, TYPE_LABELS, ACCESS_LABELS, accessLabel, emailLink, waChat, waChannel } from './layout.mjs';
 import { DRAFTS } from './whatsapp.mjs';
-import { homeBookFeature } from './books.mjs';
+import { homeBooks } from './books.mjs';
 
 const PROCESS = [
   ['Understand', 'Clarify the problem, users and desired outcomes.'],
@@ -80,8 +80,6 @@ export function home({ site, projects, categories, books }) {
   </div>
 </section>
 
-${homeBookFeature(books)}
-
 <section class="section section-tint" aria-labelledby="services-title">
   <div class="container">
     <div class="section-head section-head-row">
@@ -137,6 +135,8 @@ ${homeBookFeature(books)}
     </div>
   </div>
 </section>
+
+${homeBooks(books)}
 
 <div class="container" id="contact">${cta({ whatsapp: waChat(site, { where: 'home-cta' }) })}</div>
 `,
