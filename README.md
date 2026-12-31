@@ -28,7 +28,7 @@ content/
 src/
   layout.mjs         ← page shell, header, footer, shared components
   pages.mjs          ← one function per page type
-  books.mjs          ← books hub, book pages and homepage feature
+  books.mjs          ← books hub, book pages and small homepage section
   css/organic.css    ← Organic design-system tokens (unchanged)
   css/site.css       ← layout and components
   js/                ← small browser scripts: nav, work filters, enquiry form
@@ -64,7 +64,7 @@ The card, filters, case-study page, sitemap entry and social preview are generat
 
 ## Adding or updating a book
 
-1. Add an object to `content/books.json` (copy an existing one). `group` is `analytics` or `policy`; the first analytics book is the one featured on the homepage. Give ISBNs, page counts and dates only when confirmed.
+1. Add an object to `content/books.json` (copy an existing one). `group` is `analytics` or `policy`; analytics books also appear in a small section near the foot of the homepage. Give ISBNs, page counts and dates only when confirmed.
 2. Save the real published cover in `static/img/`.
 3. Run `npm run lastmod`, then `npm test`. The build refuses wrong ISBN check digits, missing covers and links that are not Amazon UK product pages.
 

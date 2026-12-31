@@ -52,20 +52,20 @@ function bookLd(b, site) {
   };
 }
 
-/** Homepage section: the newest analytics book, with the other analytics books beneath it. */
-export function homeBookFeature(books) {
-  const [latest, ...others] = books.books.filter((b) => b.group === 'analytics');
-  return html`<section class="section book-feature" aria-labelledby="book-feature-title">
+/** Small homepage section near the foot of the page. Services and projects come first; books support them. */
+export function homeBooks(books) {
+  const analytics = books.books.filter((b) => b.group === 'analytics');
+  return html`<section class="section section-tint" aria-labelledby="home-books-title">
   <div class="container">
-    <div class="book-highlight">
-      ${cover(latest, { lazy: true })}
-      <div><p class="eyebrow">Jomovate Learning · Latest publication</p>
-      <h2 id="book-feature-title">${esc(latest.fullTitle)}</h2>
-      <p class="section-intro">${esc(latest.cardSummary)} Published ${formatDate(latest.published)}.</p>
-      <div class="actions"><a class="btn btn-primary" href="${bookPath(latest)}">Explore the book</a><a class="btn btn-secondary" href="${esc(edition(latest, 'Paperback').url)}" target="_blank" rel="noopener">Buy on Amazon UK</a>${authorPageLink(books)}</div></div>
+    <div class="section-head section-head-row">
+      <div>
+        <p class="eyebrow">Learning</p>
+        <h2 id="home-books-title">Prefer to learn it yourself?</h2>
+        <p class="section-intro">Practical books on analytics and Power BI, with free practice datasets on the <a href="${LEARNING_HUB}">Learning Hub</a>.</p>
+      </div>
+      <a class="btn btn-secondary" href="/books/">All books</a>
     </div>
-    <div class="grid-2 book-others">${others.map(bookCard)}</div>
-    <p class="note"><a class="text-link" href="/books/">See all books ${icon.arrow}</a></p>
+    <div class="service-grid">${analytics.map((b) => html`<article class="service-card"><h3><a href="${bookPath(b)}">${esc(b.shortTitle)}</a></h3><p>${esc(b.cardSummary)}</p></article>`)}</div>
   </div>
 </section>`;
 }
