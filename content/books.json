@@ -56,6 +56,16 @@
         "Students and graduates preparing for analytical work"
       ],
       "audienceNoteHtml": "For a short introduction to the checking side, read <a href=\"/insights/check-ai-generated-analysis/\">how to check an AI generated analysis before you trust it</a>.",
+      "companion": {
+        "heading": "Download the free practice files",
+        "paragraphs": [
+          "These files are for AI for Analysts only. They cover all 34 chapters and both projects: 71 CSV data files, 28 prompts to copy and adapt, and 27 code and formula files.",
+          "Chapter numbers match the book, so you can load the same small datasets and check the answers yourself. The files are free and do not include the text of the book."
+        ],
+        "url": "https://learn.jomovate.com/ai-for-analysts-book/",
+        "label": "Get the AI for Analysts files",
+        "cta": "Free practice files"
+      },
       "editions": [
         {
           "format": "Paperback",
@@ -75,6 +85,10 @@
         }
       ],
       "faqHtml": [
+        [
+          "Where are the practice files for this book?",
+          "On the <a href=\"https://learn.jomovate.com/ai-for-analysts-book/\">AI for Analysts files page</a>. They are free, and you do not need an account."
+        ],
         [
           "Is this only a book of prompts?",
           "No. Prompts are one topic. The book also covers data preparation, interpretation, reporting, validation, governance, privacy and ethics."
@@ -149,6 +163,16 @@
         "Anyone improving data quality or governance alongside reporting"
       ],
       "audienceNoteHtml": "For one example of why the choice of measure matters, read <a href=\"/insights/fair-staff-metrics-in-care/\">why staff quality metrics need a denominator</a>.",
+      "companion": {
+        "heading": "Download the free datasets and templates",
+        "paragraphs": [
+          "These files are for Business Intelligence: From Trusted Data to Strategic Decisions only. There is a pack for each of the 39 chapters, with 101 CSV datasets, 108 code example files and 78 editable Word templates in total.",
+          "Chapter numbers match the book. Download one chapter at a time or the complete pack. The files are free and do not include the text of the book."
+        ],
+        "url": "https://learn.jomovate.com/business-intelligence-book/",
+        "label": "Get the Business Intelligence files",
+        "cta": "Free datasets and templates"
+      },
       "editions": [
         {
           "format": "Paperback",
@@ -162,6 +186,10 @@
         }
       ],
       "faqHtml": [
+        [
+          "Where are the datasets for this book?",
+          "On the <a href=\"https://learn.jomovate.com/business-intelligence-book/\">Business Intelligence files page</a>. They are free, and you do not need an account."
+        ],
         [
           "Does the book cover KPIs and dashboard reporting?",
           "Yes. KPIs, dashboards and reporting are covered together with the data quality and governance that they depend on."

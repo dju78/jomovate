@@ -386,6 +386,18 @@ test('every book has its own page, is listed on /books/ and links to its Amazon 
   assert.ok(hub.includes('https://omoyelejd.co.uk/business-intelligence-trusted-data-strategic-decisions'));
 });
 
+test('each analytics book links to its own practice files, and only its own', () => {
+  const files = (b) => `https://learn.jomovate.com/${b.slug}-book/`;
+  const analytics = books.filter((x) => x.group === 'analytics');
+  const hub = read('books/index.html');
+  for (const b of analytics) {
+    const source = read(`books/${b.slug}/index.html`);
+    assert.ok(source.includes(`href="${files(b)}"`), `${b.slug} does not link to its files`);
+    assert.ok(hub.includes(`href="${files(b)}"`), `${b.slug} files missing from /books/`);
+    for (const other of analytics) if (other !== b) assert.ok(!source.includes(files(other)), `${b.slug} links to the files for ${other.slug}`);
+  }
+});
+
 test('book data is checked before publishing', () => {
   assert.deepEqual(validateBooks({ books }), []);
   assert.ok(validIsbn('979-8155225959'));

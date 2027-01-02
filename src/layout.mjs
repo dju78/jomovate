@@ -20,7 +20,7 @@ const NAV = [
   { href: '/about/', label: 'About', key: 'about' },
   { href: '/insights/', label: 'Insights', key: 'insights' },
   { href: '/books/', label: 'Books', key: 'books' },
-  { href: 'https://learn.jomovate.com/power-bi-book/', label: 'Learning Hub', key: 'learning' },
+  { href: 'https://learn.jomovate.com/', label: 'Learning Hub', key: 'learning' },
 ];
 
 import { waLink, DRAFTS } from './whatsapp.mjs';
@@ -257,7 +257,7 @@ ${body}
         <li><a href="/about/">About</a></li>
         <li><a href="/insights/">Insights</a></li>
         <li><a href="/books/">Books</a></li>
-        <li><a href="https://learn.jomovate.com/power-bi-book/">Learning Hub &amp; book resources</a></li>
+        <li><a href="https://learn.jomovate.com/">Learning Hub &amp; book resources</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
     </div>

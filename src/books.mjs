@@ -3,7 +3,7 @@
 import { esc, html, icon, breadcrumbs } from './layout.mjs';
 import { crumbLd, formatDate } from './pages.mjs';
 
-const LEARNING_HUB = 'https://learn.jomovate.com/power-bi-book/';
+const LEARNING_HUB = 'https://learn.jomovate.com/';
 const FORMATS = { Paperback: 'Paperback', Hardcover: 'Hardcover', Kindle: 'EBook' };
 
 const bookPath = (b) => `/books/${b.slug}/`;
@@ -20,6 +20,9 @@ const amazonLink = (e, className, context = '') =>
 
 const authorPageLink = (books) => html`<a class="btn btn-secondary" href="${esc(books.amazonAuthorUrl)}" target="_blank" rel="noopener noreferrer">View all books on Amazon</a>`;
 const recordLink = (b) => (b.recordUrl ? html`<a class="btn btn-secondary" href="${esc(b.recordUrl)}">Publication details and citation</a>` : '');
+
+// Each analytics book has its own files page on the Learning Hub.
+const companionLink = (b) => (b.companion ? html`<a class="btn btn-secondary" href="${esc(b.companion.url)}">${esc(b.companion.cta || 'Free companion resources')}<span class="visually-hidden">: ${esc(b.shortTitle)}</span></a>` : '');
 
 const bookCard = (b) => html`<article class="service-card"><h3 class="h3"><a href="${bookPath(b)}">${esc(b.fullTitle)}</a></h3><p>${esc(b.cardSummary)}</p></article>`;
 
@@ -61,7 +64,7 @@ export function homeBooks(books) {
       <div>
         <p class="eyebrow">Learning</p>
         <h2 id="home-books-title">Prefer to learn it yourself?</h2>
-        <p class="section-intro">Practical books on analytics and Power BI, with free practice datasets on the <a href="${LEARNING_HUB}">Learning Hub</a>.</p>
+        <p class="section-intro">Practical books on analytics and Power BI, with free practice files for each one on the <a href="${LEARNING_HUB}">Learning Hub</a>.</p>
       </div>
       <a class="btn btn-secondary" href="/books/">All books</a>
     </div>
@@ -79,7 +82,7 @@ export function booksIndex({ site, books }) {
     path: '/books/',
     active: 'books',
     title: 'AI, Business Intelligence and Power BI Books',
-    description: `Three practical analytics books by ${site.founder.name}: AI for Analysts, Business Intelligence and Power BI, with free practice datasets for Power BI.`,
+    description: `Three practical analytics books by ${site.founder.name}: AI for Analysts, Business Intelligence and Power BI, with free practice files for each.`,
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -120,7 +123,8 @@ ${analytics.map((b, i) => {
       ${isPowerBi ? '' : html`<p>${b.editions.map((e) => e.format + (editionFacts(e) ? `: ${editionFacts(e)}` : '')).join('<br>')}</p>`}
       <div class="actions">
         <a class="btn btn-primary" href="${bookPath(b)}">About ${isPowerBi ? 'the Power BI book' : esc(b.shortTitle)}</a>
-        ${isPowerBi ? html`<a class="btn btn-secondary" href="${LEARNING_HUB}">Free companion resources</a>` : b.editions.map((e) => amazonLink(e, 'btn-secondary', b.shortTitle))}
+        ${companionLink(b)}
+        ${isPowerBi ? '' : b.editions.map((e) => amazonLink(e, 'btn-secondary', b.shortTitle))}
         ${recordLink(b)}
       </div>
     </div>
@@ -184,7 +188,7 @@ export function bookPage(b, { site, books }) {
         <p>${esc(b.intro)}</p>
         <div class="actions">
           <a class="btn btn-primary" href="#editions">See Amazon UK editions</a>
-          ${b.companion ? html`<a class="btn btn-secondary" href="${esc(b.companion.url)}">Free companion resources</a>` : ''}
+          ${companionLink(b)}
           ${recordLink(b)}
         </div>
         ${b.heroNoteHtml ? html`<p class="hero-note">${b.heroNoteHtml}</p>` : ''}
